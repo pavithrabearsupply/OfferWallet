@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Every current credit card offer from Sri Lanka's major banks in one place. Pick your bank and card to see your deals.">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style>
+<title>OfferWallet</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: a deep-teal hero band holding the wallet, then tabs, a filter bar and a grid of coupon-style offer tickets.
+   Color: Ceylon teal for brand, saffron for highlights, one hue per offer category. */
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --surface2:#f8f9fb; --ink:#14192b; --muted:#5d6579; --line:#e1e5ee;
+  --brand:#0e4a57; --brand2:#12707f; --brand-ink:#ffffff; --hero-muted:#b9d6db;
+  --saffron:#f2a33a; --saffron-ink:#3a2300; --coral:#e2553a; --coral-soft:#fde6df;
+  --accent:#0f7c8a; --accent-soft:#dff2f4;
+  --c-dining:#e2553a; --c-supermarket:#2a9a62; --c-fashion:#d2457c; --c-hotels:#2f6ed4; --c-wellness:#149a9a;
+  --c-online:#7457e6; --c-home:#c47b1c; --c-jewellery:#ad8613; --c-auto:#56677f; --c-plans:#4651c4; --c-other:#77808f;
+  --tint:12%; --disc:#0e5866;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1219; --surface:#161d27; --surface2:#1b2430; --ink:#e9edf4; --muted:#97a1b3; --line:#283243;
+  --brand:#0b3a44; --brand2:#0f5864; --hero-muted:#93b9c0;
+  --coral-soft:#3b1f19; --accent:#4fc3d0; --accent-soft:#143840;
+  --c-dining:#ff8166; --c-supermarket:#4fcf8d; --c-fashion:#f27aa8; --c-hotels:#6fa1ff; --c-wellness:#45cfcf;
+  --c-online:#a48dff; --c-home:#eaa548; --c-jewellery:#e0bd4a; --c-auto:#9aabc4; --c-plans:#8b93ff; --c-other:#a6adb9;
+  --tint:18%; --disc:#7fd3dc; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1219; --surface:#161d27; --surface2:#1b2430; --ink:#e9edf4; --muted:#97a1b3; --line:#283243;
+  --brand:#0b3a44; --brand2:#0f5864; --hero-muted:#93b9c0;
+  --coral-soft:#3b1f19; --accent:#4fc3d0; --accent-soft:#143840;
+  --c-dining:#ff8166; --c-supermarket:#4fcf8d; --c-fashion:#f27aa8; --c-hotels:#6fa1ff; --c-wellness:#45cfcf;
+  --c-online:#a48dff; --c-home:#eaa548; --c-jewellery:#e0bd4a; --c-auto:#9aabc4; --c-plans:#8b93ff; --c-other:#a6adb9;
+  --tint:18%; --disc:#7fd3dc; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+.in{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--saffron);outline-offset:2px}
+
+/* Hero */
+.hero{background:radial-gradient(120% 140% at 100% 0%,var(--brand2) 0%,var(--brand) 55%);color:var(--brand-ink);
+  margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 26px);padding-bottom:84px;position:relative;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:-.01em}
+.logo svg{width:30px;height:30px}
+.logo b{color:var(--saffron)}
+.hero h1{font-size:clamp(30px,5.2vw,52px);font-weight:800;letter-spacing:-.025em;line-height:1.02;margin-top:22px}
+.hero h1 em{font-style:normal;color:var(--saffron)}
+.hero p{color:var(--hero-muted);max-width:52ch;margin:12px 0 0;font-size:16px}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:5px 12px;font-size:13px;color:#fff}
+.stat b{font-family:var(--mono);font-weight:500;color:var(--saffron);margin-right:4px}
+.stack{position:relative;height:210px}
+.mini{position:absolute;width:250px;max-width:80%;aspect-ratio:1.586;border-radius:14px;padding:14px 16px;color:#fff;
+  box-shadow:0 14px 30px rgba(0,0,0,.28);display:flex;flex-direction:column;justify-content:space-between;font-size:12px}
+.mini .chip-gold{width:30px;height:22px;border-radius:5px;background:linear-gradient(135deg,#f6d27a,#c9973a)}
+.mini .nm{font-family:var(--display);font-weight:700;font-size:16px}
+.mini .ty{opacity:.85;font-family:var(--mono);font-size:11px}
+@media (max-width:760px){.hero .in{grid-template-columns:1fr}.stack{display:none}.hero{padding-bottom:70px}}
+
+/* Wallet panel */
+.walletp{margin-top:-58px;position:relative;z-index:2;background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  box-shadow:0 10px 30px rgba(10,30,40,.08);padding:18px;display:grid;gap:14px}
+.wh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
+.wh h2{font-size:20px}
+.wh span{color:var(--muted);font-size:13.5px}
+.cards{display:flex;flex-wrap:wrap;gap:10px}
+.wcard{display:flex;align-items:center;gap:10px;border-radius:12px;padding:8px 8px 8px 12px;color:#fff;font-size:13.5px;font-weight:600;min-width:0}
+.wcard small{display:block;font-weight:500;opacity:.85;font-size:11.5px}
+.wcard button{background:rgba(255,255,255,.2);border:0;color:#fff;width:26px;height:26px;border-radius:8px;cursor:pointer;font-size:15px;line-height:1}
+.wcard button:hover{background:rgba(255,255,255,.35)}
+.wempty{color:var(--muted);font-size:14px;padding:10px 12px;border:1px dashed var(--line);border-radius:12px}
+.add{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select,input[type=search]{font:15px var(--body);color:var(--ink);background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-width:0;max-width:100%}
+.btn{border:0;border-radius:10px;padding:10px 16px;font-weight:600;font-size:14.5px;cursor:pointer;background:var(--saffron);color:var(--saffron-ink)}
+.btn:hover{filter:brightness(1.05)}
+
+/* Tabs and filters */
+.tabs{display:flex;gap:6px;margin-top:22px;overflow-x:auto;padding-bottom:2px}
+.tab{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;color:var(--muted);cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:7px}
+.tab .n{font-family:var(--mono);font-size:11.5px;background:var(--surface2);border-radius:999px;padding:1px 7px;color:var(--muted)}
+.tab[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.tab[aria-selected="true"] .n{background:var(--saffron);color:var(--saffron-ink)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.bar input[type=search]{flex:1 1 240px}
+.seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;padding:6px 11px;border-radius:7px;font-size:13.5px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent)}
+.cats{display:flex;gap:6px;overflow-x:auto;padding:12px 0 4px}
+.cat{--c:var(--c-other);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 12px 5px 9px;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:7px}
+.cat i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.cat[aria-pressed="true"]{background:color-mix(in srgb,var(--c) var(--tint),var(--surface));border-color:var(--c);font-weight:600}
+.lead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin:18px 0 12px}
+.lead h2{font-size:22px}
+.lead p{margin:0;color:var(--muted);font-size:13.5px}
+
+/* Offer tickets */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:14px}
+.t{--c:var(--c-other);background:var(--surface);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;min-width:0;position:relative;
+  -webkit-mask:radial-gradient(circle 9px at 0 92px,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 92px,#0000 98%,#000) right/51% 100% no-repeat;
+          mask:radial-gradient(circle 9px at 0 92px,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 92px,#0000 98%,#000) right/51% 100% no-repeat}
+.t .head{height:92px;padding:14px 15px 0;background:var(--surface2);border-radius:14px 14px 0 0;display:flex;justify-content:space-between;gap:10px;border-bottom:2px dashed var(--line)}
+.disc{font-family:var(--display);font-weight:800;font-size:30px;line-height:1;letter-spacing:-.02em;color:var(--disc)}
+.disc.sm{font-size:20px;line-height:1.1}
+.catl{font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:600;color:var(--muted);margin-top:8px;display:flex;align-items:center;gap:6px}
+.catl::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
+
+/* Bank & card picker */
+.pick{margin-top:-58px;position:relative;z-index:2;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(10,30,40,.08);padding:18px;display:grid;gap:12px}
+.lbl{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.banks{display:flex;flex-wrap:wrap;gap:8px}
+.bchip{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 13px;font-size:14px;font-weight:500;cursor:pointer}
+.bchip i{width:9px;height:9px;border-radius:50%}
+.bchip:hover{border-color:var(--brand2)}
+.bchip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.prow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.psum{font-size:14px;color:var(--muted)}
+.psum b{color:var(--ink)}
+.walletp{margin-top:16px;box-shadow:none}
+.bk{font-size:11px;font-weight:700;letter-spacing:.03em;border-radius:6px;padding:3px 7px;color:#fff;white-space:nowrap;align-self:flex-start}
+.body{padding:12px 15px 13px;display:flex;flex-direction:column;gap:6px;flex:1}
+.mer{font-weight:700;font-size:16px;line-height:1.3}
+.det{color:var(--muted);font-size:13.5px}
+.el{font-size:12.5px}
+.pills{display:flex;flex-wrap:wrap;gap:5px}
+.pill{font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;background:var(--accent-soft);color:var(--accent)}
+.pill.fit{background:color-mix(in srgb,var(--saffron) 22%,var(--surface));color:color-mix(in srgb,var(--saffron) 55%,var(--ink))}
+.pill.soon{background:var(--coral-soft);color:var(--coral)}
+.ft{margin-top:auto;padding-top:9px;display:flex;align-items:center;gap:8px;border-top:1px solid var(--line)}
+.date{font-family:var(--mono);font-size:11.5px;color:var(--muted);flex:1}
+.star{border:0;background:none;cursor:pointer;font-size:19px;line-height:1;color:var(--muted);padding:2px 4px;border-radius:6px}
+.star[aria-pressed="true"]{color:var(--saffron)}
+a.go{color:var(--accent);font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap}
+a.go:hover{text-decoration:underline}
+.empty{padding:40px 18px;text-align:center;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:14px}
+.empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+
+/* Compare */
+.tw{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;background:var(--surface2)}
+th span{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+td.m{font-weight:600;white-space:normal;min-width:170px}
+td.m small{display:block;font-weight:500;font-size:11.5px;color:var(--muted)}
+td a{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--muted)}
+td.best{background:color-mix(in srgb,var(--c-supermarket) var(--tint),var(--surface))}
+td.best a{color:var(--c-supermarket);font-weight:800;border-color:currentColor}
+th.mine,td.mine{box-shadow:inset 0 3px 0 var(--saffron)}
+
+.about{margin-top:44px;padding-block:24px 56px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;font-size:13.5px;color:var(--muted)}
+.about h3{font-size:17px;color:var(--ink);margin-bottom:8px}
+.about ul{padding-left:18px;margin:6px 0}
+.about li{margin-bottom:4px}
+.about a{color:var(--accent)}
+@media (prefers-reduced-motion:no-preference){.t{transition:transform .15s}.t:hover{transform:translateY(-2px)}}
+</style>
+</head>
+<body>
+
+
+<header class="hero">
+  <div class="in">
+    <div>
+      <div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="8" width="26" height="19" rx="4" fill="#f2a33a"/><rect x="6" y="4" width="18" height="8" rx="2" fill="#fff" opacity=".85" transform="rotate(-8 15 8)"/><rect x="18" y="14" width="11" height="7" rx="3" fill="#0e4a57"/><circle cx="22" cy="17.5" r="1.6" fill="#f2a33a"/></svg>Offer<b>Wallet</b></div>
+      <h1>Every card offer in Sri Lanka, <em>in one wallet.</em></h1>
+      <p>Add the cards you carry and see every deal they unlock across the island's major banks. Then check which card wins at the places you shop.</p>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="stack" id="stack" aria-hidden="true"></div>
+  </div>
+</header>
+
+<div class="in">
+  <section class="pick" aria-label="Choose your bank and card">
+    <div class="lbl">1 · Pick your bank</div>
+    <div class="banks" id="pbanks"></div>
+    <div class="lbl">2 · Pick your card</div>
+    <div class="prow">
+      <select id="pcard" aria-label="Your card"></select>
+      <span class="psum" id="psum"></span>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist" id="tabs"></nav>
+
+  <section class="walletp" id="walletp" aria-labelledby="wh" hidden>
+    <div class="wh"><h2 id="wh">My wallet</h2><span id="wsum">Add your cards to see which offers you can use.</span></div>
+    <div class="cards" id="wcards"></div>
+    <div class="add">
+      <select id="abank" aria-label="Bank"></select>
+      <select id="acard" aria-label="Card"></select>
+      <button class="btn" id="addbtn">Add card</button>
+    </div>
+  </section>
+
+  <div class="bar" id="bar">
+    <input type="search" id="q" placeholder="Search a merchant: Keells, Anantaya, Uber…">
+    <div class="seg" id="sort" role="group" aria-label="Sort">
+      <button data-s="disc" aria-pressed="true">Biggest discount</button>
+      <button data-s="end" aria-pressed="false">Expiry date</button>
+      <button data-s="name" aria-pressed="false">A–Z</button>
+    </div>
+  </div>
+  <div class="cats" id="cats"></div>
+
+  <div class="lead"><h2 id="lt"></h2><p id="ls"></p></div>
+  <main id="out"><div class="empty"><b>Loading offers…</b></div></main>
+
+  <footer class="about">
+    <div>
+      <h3>How OfferWallet stays current</h3>
+      <p>Offers are collected from each bank's public offer pages every morning. Expired offers disappear on their own, and every ticket links straight to the bank's page. Minimum bills, caps and blackout dates apply, so check the bank's terms before you pay.</p>
+      <p id="upd"></p>
+    </div>
+    <div>
+      <h3>Banks covered</h3>
+      <ul id="coverage"></ul>
+    </div>
+  </footer>
+</div>
+
+<script>
+const BANKS = {
+  boc:{name:"Bank of Ceylon",short:"BOC",color:"#9a7400",page:"https://www.boc.lk/personal-banking/card-offers",cover:"Full offer listing",
+    cards:[["Visa Classic","visa","classic"],["Visa Gold","visa","gold"],["Visa Platinum","visa","platinum"],["Mastercard Titanium","mc","titanium"],["World Mastercard","mc","world"]]},
+  combank:{name:"Commercial Bank",short:"ComBank",color:"#1f5aa6",page:"https://www.combank.lk/rewards-promotions",cover:"Most current offers; links go to ComBank's offer list",
+    cards:[["Visa Classic / Gold","visa","gold"],["Mastercard Gold","mc","gold"],["Visa Platinum","visa","platinum"],["Mastercard Platinum","mc","platinum"],["Visa Signature","visa","signature"],["World Mastercard","mc","world"],["Visa Infinite","visa","infinite"],["UnionPay","up","platinum"]]},
+  sampath:{name:"Sampath Bank",short:"Sampath",color:"#d9650a",page:"https://www.sampath.lk/sampath-cards/credit-card-offer",cover:"135 offers with card eligibility checked against each offer's Sampath terms",
+    cards:[["Mastercard Credit","mc","gold"],["Visa Credit","visa","gold"],["Visa Platinum","visa","platinum"],["Visa Signature","visa","signature"],["World Mastercard","mc","world"],["Visa Infinite","visa","infinite"],["Amex Platinum Ultramiles","amex","platinum"],["Amex Everyday","amex","classic"]]},
+  hnb:{name:"Hatton National Bank",short:"HNB",color:"#0060af",page:"https://www.hnb.lk/personal/promotions/card-promotions",cover:"Main dining and hotel offers; HNB lists 1,000+ incl. instalment plans",
+    cards:[["Visa Credit","visa","gold"],["Mastercard Credit","mc","gold"],["Visa Platinum","visa","platinum"],["Visa Signature","visa","signature"]]},
+  seylan:{name:"Seylan Bank",short:"Seylan",color:"#b3123a",page:"https://www.seylan.lk/promotions",cover:"Main offers; dates are on each offer's page",
+    cards:[["Visa Gold","visa","gold"],["Mastercard Freedom","mc","gold"],["Visa Platinum","visa","platinum"],["World Mastercard","mc","world"],["Visa Signature","visa","signature"],["Visa Infinite","visa","infinite"]]},
+  ntb:{name:"Nations Trust Bank",short:"NTB",color:"#5a2d82",page:"https://www.nationstrust.com/promotions",cover:"Full offer listing (main offers shown)",
+    cards:[["American Express Gold / Blue","amex","gold"],["American Express Platinum","amex","platinum"],["Mastercard Credit","mc","world"],["Private Banking Card","mc","world",1]]},
+  dfcc:{name:"DFCC Bank",short:"DFCC",color:"#c8102e",page:"https://www.dfcc.lk/en/visa-offers",cover:"Full Sri Lanka listing; includes Standard Chartered cards",
+    cards:[["Visa Classic / Gold","visa","gold"],["Visa Platinum","visa","platinum"],["Visa Signature","visa","signature"],["Visa Infinite","visa","infinite"],["Standard Chartered Visa Infinite","visa","infinite"]]},
+  ndb:{name:"NDB Bank",short:"NDB",color:"#00843d",page:"https://www.ndbbank.com/cards/card-offers",cover:"Main dining, hotel, fashion and supermarket offers; full list on NDB's page",
+    cards:[["Visa Classic / Gold","visa","gold"],["Visa Platinum","visa","platinum"],["Visa Signature","visa","signature"],["Visa Infinite","visa","infinite"],["Privilege Banking Card","visa","signature",1]]},
+  peoples:{name:"People's Bank",short:"People's",color:"#8a1c3b",page:"https://www.peoplesbank.lk/promotions/",cover:"Main dining and hotel offers; full list on People's Bank's page",
+    cards:[["Visa Classic / Gold","visa","gold"],["Mastercard Gold","mc","gold"],["Visa Platinum","visa","platinum"],["Visa Signature","visa","signature"]]},
+};
+const CATS={dining:"Dining",supermarket:"Supermarkets",fashion:"Fashion",hotels:"Hotels & travel",wellness:"Health & wellness",online:"Online & apps",home:"Home & electronics",jewellery:"Jewellery",auto:"Automobile",plans:"0% instalments",other:"Other"};
+const DAYN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const ELIG={all:b=>`All ${b} credit cards`,mc:b=>`${b} Mastercard credit cards`,visa:b=>`${b} Visa cards`,mcvisa:b=>`${b} Mastercard & Visa credit cards`,
+  plat:b=>`${b} Platinum, Signature & Infinite`,sigworld:b=>`${b} Signature, World & Infinite`,siginf:b=>`${b} Visa Signature & Infinite`,inf:b=>`${b} Visa Infinite only`,pb:b=>`${b} Private Banking cards`,
+  ultra:b=>`${b} Mastercard & Visa credit, Amex Platinum Ultramiles`,sigamex:b=>`${b} Signature, World, Infinite & Amex Ultramiles`};
+const TABS=[["all","All offers"],["wallet","My wallet"],["today","Today"],["ending","Ending soon"],["compare","Compare merchants"],["saved","Saved"]];
+
+const TODAY=new Date(); TODAY.setHours(0,0,0,0);
+const DOW=TODAY.getDay();
+let OFFERS=[], UPDATED=null;
+const S={tab:"all",q:"",cat:"",sort:"disc",wallet:[],saved:new Set(),addBank:"boc",pick:{bank:"",card:-1}};
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=d=>new Date(d+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+const daysLeft=d=>Math.round((new Date(d+"T00:00:00")-TODAY)/864e5);
+function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}}
+
+function normKey(m){
+  let k=m.toLowerCase().replace(/\(.*?\)/g,"").replace(/,.*$/,"").replace(/[–-].*$/,"").replace(/[^a-z0-9]/g,"");
+  if(k.startsWith("anantaya")) return "anantaya";
+  return ({foxresortkandy:"foxkandy",theswissresidence:"swissresidence"})[k]||k;
+}
+function fits(card,elig){
+  const [,net,tier,pb]=card;
+  switch(elig){
+    case "all":return true; case "mc":return net==="mc"; case "visa":return net==="visa";
+    case "mcvisa":return net==="mc"||net==="visa";
+    case "plat":return ["platinum","signature","infinite","world"].includes(tier);
+    case "sigworld":return ["signature","world","infinite"].includes(tier);
+    case "siginf":return tier==="signature"||tier==="infinite";
+    case "inf":return tier==="infinite"; case "pb":return !!pb;
+    case "ultra":return net==="mc"||net==="visa"||(net==="amex"&&tier==="platinum");
+    case "sigamex":return ["signature","world","infinite"].includes(tier)||(net==="amex"&&tier==="platinum");
+  }return false;
+}
+const cardOf=w=>BANKS[w.bank].cards[w.i];
+const walletFits=o=>S.wallet.filter(w=>w.bank===o.bank&&fits(cardOf(w),o.elig));
+const isToday=o=>o.days.includes(DOW)||(o.ends&&daysLeft(o.ends)===0);
+
+/* ---------- Wallet ---------- */
+function renderAdd(){
+  $("abank").innerHTML=Object.entries(BANKS).map(([k,b])=>`<option value="${k}" ${k===S.addBank?"selected":""}>${esc(b.name)}</option>`).join("");
+  $("acard").innerHTML=BANKS[S.addBank].cards.map((c,i)=>`<option value="${i}">${esc(c[0])}</option>`).join("");
+}
+function grad(c){return `linear-gradient(135deg,${c},color-mix(in srgb,${c} 60%,#000))`}
+function renderWallet(){
+  const n=OFFERS.filter(o=>walletFits(o).length).length;
+  $("wcards").innerHTML=S.wallet.length?S.wallet.map((w,i)=>{const b=BANKS[w.bank];
+    return `<div class="wcard" style="background:${grad(b.color)}"><div>${esc(b.short)}<small>${esc(cardOf(w)[0])}</small></div><button data-rm="${i}" aria-label="Remove ${esc(b.short+" "+cardOf(w)[0])}">×</button></div>`}).join("")
+    :`<div class="wempty">No cards yet. Pick your bank and card below, then press Add card. You can add as many as you carry.</div>`;
+  $("wsum").textContent=S.wallet.length?`${S.wallet.length} card${S.wallet.length>1?"s":""} · ${n} offers you can use`:"Add your cards to see which offers you can use.";
+  // hero stack: wallet cards, or a sample of banks
+  const src=S.wallet.length?S.wallet.slice(0,4).map(w=>[BANKS[w.bank],cardOf(w)[0]]):["ntb","combank","dfcc","boc"].map(k=>[BANKS[k],BANKS[k].cards.at(-1)[0]]);
+  $("stack").innerHTML=src.map(([b,c],i)=>`<div class="mini" style="background:${grad(b.color)};right:${i*34}px;top:${i*30}px;transform:rotate(${(i-1.5)*5}deg);z-index:${10-i}"><div style="display:flex;justify-content:space-between"><span class="chip-gold"></span><span class="ty">${esc(b.short)}</span></div><div><div class="nm">${esc(c)}</div><div class="ty">•••• •••• •••• ${String(4821+i*1137).slice(-4)}</div></div></div>`).join("");
+}
+
+/* ---------- Views ---------- */
+const pickCard=()=>S.pick.bank&&S.pick.card>=0?BANKS[S.pick.bank].cards[S.pick.card]:null;
+function pickOk(o){
+  if(!S.pick.bank) return true;
+  if(o.bank!==S.pick.bank) return false;
+  const c=pickCard(); return !c||fits(c,o.elig);
+}
+function poolFor(tab){
+  if(tab==="wallet") return OFFERS.filter(o=>walletFits(o).length);
+  const base=OFFERS.filter(pickOk);
+  switch(tab){
+    case "today":return base.filter(isToday);
+    case "ending":return base.filter(o=>o.ends&&daysLeft(o.ends)<=7);
+    case "saved":return base.filter(o=>S.saved.has(o.sid));
+    default:return base;
+  }
+}
+const pool=()=>poolFor(S.tab);
+function filtered(p){
+  const q=S.q.toLowerCase();
+  let r=p.filter(o=>(!S.cat||o.cat===S.cat)&&(!q||(o.merchant+" "+o.detail+" "+BANKS[o.bank].name).toLowerCase().includes(q)));
+  const far=o=>o.ends?new Date(o.ends).getTime():9e15;
+  const sort=S.tab==="ending"&&S.sort==="disc"?"end":S.sort;
+  r.sort(sort==="disc"?(a,b)=>b.pct-a.pct||far(a)-far(b):sort==="end"?(a,b)=>far(a)-far(b)||b.pct-a.pct:(a,b)=>a.merchant.localeCompare(b.merchant));
+  return r;
+}
+function ticket(o){
+  const b=BANKS[o.bank],dl=o.ends?daysLeft(o.ends):null,f=walletFits(o);
+  const date=o.ends?`Until ${fmt(o.ends)}`:"Dates on bank page";
+  const pills=[];
+  if(dl!==null&&dl<=3) pills.push(`<span class="pill soon">${dl===0?"Ends today":`Ends in ${dl} day${dl>1?"s":""}`}</span>`);
+  if(o.days.length) pills.push(`<span class="pill">${o.days.length===7?"Every day":"Every "+o.days.map(d=>DAYN[d].slice(0,3)).join(" & ")}</span>`);
+  f.forEach(w=>pills.push(`<span class="pill fit">✓ Your ${esc(cardOf(w)[0])}</span>`));
+  const sv=S.saved.has(o.sid);
+  return `<article class="t" style="--c:var(--c-${o.cat})">
+    <div class="head"><div><div class="disc ${o.pct?"":"sm"}">${esc(o.disc)}</div><div class="catl">${CATS[o.cat]}</div></div><span class="bk" style="background:${b.color}">${esc(b.short)}</span></div>
+    <div class="body">
+      <div class="mer">${esc(o.merchant)}</div>
+      ${o.detail?`<div class="det">${esc(o.detail)}</div>`:""}
+      <div class="el">${esc(ELIG[o.elig](b.short))}</div>
+      ${pills.length?`<div class="pills">${pills.join("")}</div>`:""}
+      <div class="ft"><span class="date">${date}</span>
+        <button class="star" data-star="${o.sid}" aria-pressed="${sv}" aria-label="${sv?"Remove from saved":"Save offer"}">${sv?"★":"☆"}</button>
+        <a class="go" href="${esc(o.url)}" target="_blank" rel="noopener">View offer ↗</a></div>
+    </div></article>`;
+}
+function compareGroups(){
+  const g={};
+  OFFERS.filter(o=>o.pct>0&&["all","mc","visa","mcvisa"].includes(o.elig)).forEach(o=>{
+    const x=g[o.key]=g[o.key]||{name:o.merchant.replace(/\s*\(.*?\)/,""),cat:o.cat,by:{}};
+    const cur=x.by[o.bank]; if(!cur||o.pct>cur.pct) x.by[o.bank]=o;});
+  return Object.values(g).filter(x=>Object.keys(x.by).length>1);
+}
+const LEADS={
+  all:()=>{const c=pickCard();return S.pick.bank?[c?`Offers for your ${BANKS[S.pick.bank].short} ${c[0]}`:`All ${BANKS[S.pick.bank].name} offers`,"Pick “All banks” above to see every bank together"]:["All offers","Every live offer from every bank, together"]},
+  wallet:()=>["Offers for my wallet",S.wallet.length?"Each ticket shows which of your cards to use":"Add a card above to fill this view"],
+  today:()=>[`${DAYN[DOW]}'s deals`,`Offers that run every ${DAYN[DOW]}, plus offers ending today`],
+  ending:()=>["Ending this week","Use these within the next 7 days"],
+  compare:()=>["Compare merchants","Same merchant, different banks. Best deal in green, your banks marked in saffron"],
+  saved:()=>["Saved offers","Tap ☆ on any offer to keep it here on this device"],
+};
+function renderTabs(){
+  const cnt={all:poolFor("all").length,wallet:poolFor("wallet").length,today:poolFor("today").length,
+    ending:poolFor("ending").length,compare:compareGroups().length,saved:poolFor("saved").length};
+  $("tabs").innerHTML=TABS.map(([k,l])=>`<button class="tab" role="tab" data-tab="${k}" aria-selected="${S.tab===k}">${l}<span class="n">${cnt[k]}</span></button>`).join("");
+}
+function renderFilters(){
+  const p=pool(),c={}; p.forEach(o=>c[o.cat]=(c[o.cat]||0)+1);
+  $("cats").innerHTML=`<button class="cat" data-cat="" aria-pressed="${!S.cat}" style="--c:var(--brand2)"><i></i>All categories</button>`+
+    Object.entries(CATS).filter(([k])=>c[k]).map(([k,v])=>`<button class="cat" data-cat="${k}" aria-pressed="${S.cat===k}" style="--c:var(--c-${k})"><i></i>${v} · ${c[k]}</button>`).join("");
+  $("walletp").hidden=S.tab!=="wallet";
+  document.querySelectorAll("#sort button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===(S.tab==="ending"&&S.sort==="disc"?"end":S.sort)));
+  const cmp=S.tab==="compare"; $("cats").hidden=cmp; $("sort").hidden=cmp;
+}
+function renderOut(){
+  const [t,s]=LEADS[S.tab](); $("lt").textContent=t;
+  if(S.tab==="compare"){
+    const q=S.q.toLowerCase(), mine=new Set([...S.wallet.map(w=>w.bank),S.pick.bank].filter(Boolean));
+    let gs=compareGroups().filter(x=>!q||x.name.toLowerCase().includes(q)).sort((a,b)=>Object.keys(b.by).length-Object.keys(a.by).length||a.name.localeCompare(b.name));
+    $("ls").textContent=`${gs.length} merchants · ${s}`;
+    if(!gs.length){$("out").innerHTML=`<div class="empty"><b>No match</b>No merchant called “${esc(S.q)}” has offers at more than one bank.</div>`;return}
+    const ks=Object.keys(BANKS);
+    $("out").innerHTML=`<div class="tw"><table><thead><tr><th>Merchant</th>${ks.map(k=>`<th class="${mine.has(k)?"mine":""}"><span style="background:${BANKS[k].color}"></span>${BANKS[k].short}</th>`).join("")}</tr></thead><tbody>${
+      gs.map(x=>{const best=Math.max(...Object.values(x.by).map(o=>o.pct));
+        return `<tr><td class="m">${esc(x.name)}<small>${CATS[x.cat]}</small></td>${ks.map(k=>{const o=x.by[k];
+          return `<td class="${o&&o.pct===best?"best":""} ${mine.has(k)?"mine":""}">${o?`<a href="${esc(o.url)}" target="_blank" rel="noopener" title="${esc(o.merchant+" · "+(o.ends?"until "+fmt(o.ends):"dates on bank page"))}">${esc(o.disc)}</a>`:"–"}</td>`}).join("")}</tr>`}).join("")
+    }</tbody></table></div>`;
+    return;
+  }
+  const r=filtered(pool());
+  $("ls").textContent=`${r.length} offer${r.length===1?"":"s"} · ${s}`;
+  if(r.length){$("out").innerHTML=`<div class="grid">${r.map(ticket).join("")}</div>`;return}
+  const msg={wallet:S.wallet.length?["Nothing here","None of your cards match these filters."]:["Your wallet is empty","Add the cards you carry using the panel above."],
+    saved:["No saved offers yet","Tap ☆ on any offer to save it."],today:["No day-specific offers today","Try the All offers tab."]}[S.tab]||["No offers match","Try another category or clear the search."];
+  $("out").innerHTML=`<div class="empty"><b>${msg[0]}</b>${msg[1]}</div>`;
+}
+function renderPick(){
+  $("pbanks").innerHTML=`<button class="bchip" data-pb="" aria-pressed="${!S.pick.bank}"><i style="background:var(--saffron)"></i>All banks</button>`+
+    Object.entries(BANKS).map(([k,b])=>`<button class="bchip" data-pb="${k}" aria-pressed="${S.pick.bank===k}"><i style="background:${b.color}"></i>${esc(b.name)}</button>`).join("");
+  const pc=$("pcard");
+  if(!S.pick.bank){pc.innerHTML=`<option>Any card</option>`;pc.disabled=true}
+  else{pc.disabled=false;pc.innerHTML=`<option value="-1">Any ${esc(BANKS[S.pick.bank].short)} card</option>`+BANKS[S.pick.bank].cards.map((c,i)=>`<option value="${i}" ${i===S.pick.card?"selected":""}>${esc(c[0])}</option>`).join("")}
+  const n=poolFor("all").length, c=pickCard();
+  $("psum").innerHTML=S.tab==="wallet"?`The <b>My wallet</b> tab uses the cards you've added below.`:
+    !S.pick.bank?`Showing <b>${n}</b> offers from every bank`:c?`<b>${n}</b> offers work with your ${esc(BANKS[S.pick.bank].short)} ${esc(c[0])}`:`<b>${n}</b> ${esc(BANKS[S.pick.bank].name)} offers. Pick your card to narrow it down.`;
+}
+function render(){renderPick();renderTabs();renderFilters();renderOut()}
+function renderAll(){renderWallet();render()}
+
+/* ---------- Events ---------- */
+$("abank").addEventListener("change",e=>{S.addBank=e.target.value;renderAdd()});
+$("addbtn").addEventListener("click",()=>{const w={bank:S.addBank,i:+$("acard").value};
+  if(!S.wallet.some(x=>x.bank===w.bank&&x.i===w.i)){S.wallet.push(w);store("ow-wallet",S.wallet)}
+  renderAll()});
+$("wcards").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(b){S.wallet.splice(+b.dataset.rm,1);store("ow-wallet",S.wallet);renderAll()}});
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b){go(b.dataset.tab)}});
+$("cats").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(b){S.cat=b.dataset.cat;renderFilters();renderOut()}});
+$("sort").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b){S.sort=b.dataset.s;renderFilters();renderOut()}});
+$("q").addEventListener("input",e=>{S.q=e.target.value;renderOut()});
+$("pbanks").addEventListener("click",e=>{const b=e.target.closest("[data-pb]");if(!b)return;S.pick={bank:b.dataset.pb,card:-1};S.cat="";store("ow-pick",S.pick);
+  if(S.tab==="wallet"){S.tab="all";history.replaceState(null,"","#all")}render()});
+$("pcard").addEventListener("change",e=>{S.pick.card=+e.target.value;S.cat="";store("ow-pick",S.pick);render()});
+$("out").addEventListener("click",e=>{const b=e.target.closest("[data-star]");if(!b)return;const id=b.dataset.star;
+  S.saved.has(id)?S.saved.delete(id):S.saved.add(id);store("ow-saved",[...S.saved]);renderTabs();renderOut()});
+function go(t){S.tab=t;S.cat="";if(location.hash.slice(1)!==t)history.replaceState(null,"","#"+t);render()}
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(TABS.some(x=>x[0]===h)&&h!==S.tab){S.tab=h;S.cat="";render()}});
+
+/* ---------- Boot ---------- */
+S.wallet=load("ow-wallet",[]).filter(w=>BANKS[w.bank]&&BANKS[w.bank].cards[w.i]);
+const legacy=load("lco-card",null); if(!S.wallet.length&&legacy&&BANKS[legacy.bank]) S.wallet=[{bank:legacy.bank,i:legacy.card|0}];
+S.saved=new Set(load("ow-saved",[]));
+const h=location.hash.slice(1); if(TABS.some(x=>x[0]===h)) S.tab=h;
+const pk=load("ow-pick",null); if(pk&&BANKS[pk.bank]) S.pick={bank:pk.bank,card:BANKS[pk.bank].cards[pk.card]?pk.card:-1};
+renderAdd();
+$("coverage").innerHTML=Object.values(BANKS).map(b=>`<li><a href="${b.page}" target="_blank" rel="noopener">${esc(b.name)}</a>: ${esc(b.cover)}</li>`).join("");
+
+fetch("offers.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
+  UPDATED=d.updated;
+  OFFERS=d.offers.map((o,i)=>{const m=o.disc.match(/(\d+(?:\.\d+)?)%/);
+    return {...o,days:o.days||[],pct:m&&!/^0%/.test(o.disc)?parseFloat(m[1]):0,key:normKey(o.merchant),sid:(o.bank+"|"+o.merchant+"|"+o.disc).toLowerCase()}})
+    .filter(o=>!o.ends||daysLeft(o.ends)>=0);
+  const ending=OFFERS.filter(o=>o.ends&&daysLeft(o.ends)<=7).length;
+  const upd=UPDATED?new Date(UPDATED+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}):"";
+  $("stats").innerHTML=`<span class="stat"><b>${OFFERS.length}</b>live offers</span><span class="stat"><b>${Object.keys(BANKS).length}</b>banks</span><span class="stat"><b>${ending}</b>ending this week</span><span class="stat">Updated ${esc(upd)}</span>`;
+  $("upd").textContent=`Last refreshed ${upd}.`;
+  renderAll();
+}).catch(()=>{$("out").innerHTML=`<div class="empty"><b>Offers couldn't load</b>Refresh the page to try again.</div>`});
+</script>
+
+</body>
+</html>
