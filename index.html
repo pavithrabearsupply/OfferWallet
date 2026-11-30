@@ -3,9 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Every current credit card offer from Sri Lanka's major banks in one place. Pick your bank and card to see your deals.">
+<meta name="description" content="Compare 900+ live credit card offers from Sampath, ComBank, HNB, NTB Amex, BOC, Seylan, DFCC, NDB and People's Bank. Pick your card and see every deal it unlocks. Updated daily.">
+<link rel="canonical" href="https://offerwallet.online/">
+<meta property="og:type" content="website"><meta property="og:title" content="OfferWallet – Every Sri Lankan Credit Card Offer in One Place"><meta property="og:description" content="Compare live credit card offers from every major Sri Lankan bank. Updated daily."><meta property="og:url" content="https://offerwallet.online/"><meta property="og:image" content="https://offerwallet.online/og.png"><meta name="twitter:card" content="summary_large_image">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style>
-<title>OfferWallet</title>
+<title>OfferWallet – Every Sri Lankan Credit Card Offer in One Place</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -234,6 +236,11 @@ th.mine,td.mine{box-shadow:inset 0 3px 0 var(--saffron)}
       <h3>Banks covered</h3>
       <ul id="coverage"></ul>
     </div>
+    <div>
+      <h3>Browse offers</h3>
+      <ul><li><a href="/banks/boc/">Bank of Ceylon card offers</a></li><li><a href="/banks/combank/">Commercial Bank card offers</a></li><li><a href="/banks/sampath/">Sampath Bank card offers</a></li><li><a href="/banks/hnb/">HNB card offers</a></li><li><a href="/banks/seylan/">Seylan Bank card offers</a></li><li><a href="/banks/ntb/">Nations Trust Bank card offers</a></li><li><a href="/banks/dfcc/">DFCC Bank card offers</a></li><li><a href="/banks/ndb/">NDB Bank card offers</a></li><li><a href="/banks/peoples/">People's Bank card offers</a></li></ul>
+      <ul><li><a href="/categories/dining/">Dining offers</a></li><li><a href="/categories/hotels/">Hotels & travel offers</a></li><li><a href="/categories/supermarkets/">Supermarkets offers</a></li><li><a href="/categories/fashion/">Fashion offers</a></li><li><a href="/categories/online/">Online shopping offers</a></li><li><a href="/categories/home-electronics/">Home & electronics offers</a></li><li><a href="/categories/health-wellness/">Health & wellness offers</a></li><li><a href="/categories/jewellery/">Jewellery offers</a></li><li><a href="/categories/automobile/">Automobile offers</a></li><li><a href="/categories/instalment-plans/">0% instalment plans offers</a></li><li><a href="/amex-offers/">American Express offers</a></li><li><a href="/ending-soon/">Ending this week</a></li></ul>
+    </div>
   </footer>
 </div>
 
@@ -449,6 +456,7 @@ const legacy=load("lco-card",null); if(!S.wallet.length&&legacy&&BANKS[legacy.ba
 S.saved=new Set(load("ow-saved",[]));
 const h=location.hash.slice(1); if(TABS.some(x=>x[0]===h)) S.tab=h;
 const pk=load("ow-pick",null); if(pk&&BANKS[pk.bank]) S.pick={bank:pk.bank,card:BANKS[pk.bank].cards[pk.card]?pk.card:-1};
+try{const qb=new URLSearchParams(location.search).get("bank");if(qb&&BANKS[qb]&&S.pick.bank!==qb)S.pick={bank:qb,card:-1}}catch(e){}
 renderAdd();
 $("coverage").innerHTML=Object.values(BANKS).map(b=>`<li><a href="${b.page}" target="_blank" rel="noopener">${esc(b.name)}</a>: ${esc(b.cover)}</li>`).join("");
 
