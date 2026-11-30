@@ -10,6 +10,9 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WB9LKB3WFP"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-WB9LKB3WFP');</script>
 <meta name="theme-color" content="#0e4a57">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -462,5 +465,31 @@ fetch("offers.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.stat
 }).catch(()=>{$("out").innerHTML=`<div class="empty"><b>Offers couldn't load</b>Refresh the page to try again.</div>`});
 </script>
 
+
+<script>
+/* Analytics events: listens alongside the app's own handlers and never changes behaviour. */
+(function(){
+  const send=(n,p)=>{try{window.gtag&&gtag('event',n,p||{})}catch(e){}};
+  const $=id=>document.getElementById(id);
+  const txt=(el,sel)=>{const x=el&&el.querySelector(sel);return x?x.textContent.trim():""};
+  const tab=()=>(location.hash.slice(1)||"all");
+  $("pbanks").addEventListener("click",e=>{const b=e.target.closest("[data-pb]");if(b)send("select_bank",{bank:b.dataset.pb||"all"})});
+  $("pcard").addEventListener("change",e=>{const o=e.target.selectedOptions[0];send("select_card",{bank:(document.querySelector('#pbanks [aria-pressed="true"]')||{}).dataset?.pb||"",card:o?o.textContent:""})});
+  $("addbtn").addEventListener("click",()=>{const o=$("acard").selectedOptions[0];send("add_wallet_card",{bank:$("abank").value,card:o?o.textContent:""})});
+  $("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b)send("view_tab",{tab:b.dataset.tab})});
+  $("cats").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(b)send("filter_category",{category:b.dataset.cat||"all",tab:tab()})});
+  $("sort").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b)send("sort_offers",{sort:b.dataset.s})});
+  let qt;$("q").addEventListener("input",e=>{clearTimeout(qt);const v=e.target.value.trim();if(v.length<3)return;qt=setTimeout(()=>send("search",{search_term:v.toLowerCase(),tab:tab()}),1500)});
+  $("out").addEventListener("click",e=>{
+    const star=e.target.closest("[data-star]");
+    if(star){const a=star.closest("article");send(star.getAttribute("aria-pressed")==="true"?"unsave_offer":"save_offer",{bank:txt(a,".bk"),merchant:txt(a,".mer")});return}
+    const go=e.target.closest("a.go");
+    if(go){const a=go.closest("article");send("offer_click",{bank:txt(a,".bk"),merchant:txt(a,".mer"),discount:txt(a,".disc"),category:txt(a,".catl"),tab:tab()});return}
+    const cell=e.target.closest("td a");
+    if(cell){const tr=cell.closest("tr"),td=cell.closest("td");const col=td.cellIndex;const th=document.querySelectorAll("thead th")[col];
+      send("offer_click",{bank:th?th.textContent.trim():"",merchant:tr.querySelector("td.m")?.firstChild?.textContent.trim()||"",discount:cell.textContent.trim(),tab:"compare"})}
+  },true);
+})();
+</script>
 </body>
 </html>
