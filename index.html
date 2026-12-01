@@ -259,7 +259,7 @@ const BANKS = {
   ntb:{name:"Nations Trust Bank",short:"NTB",color:"#5a2d82",page:"https://www.nationstrust.com/promotions",cover:"Full offer listing (main offers shown)",
     cards:[["American Express Gold / Blue","amex","gold"],["American Express Platinum","amex","platinum"],["Mastercard Credit","mc","world"],["Private Banking Card","mc","world",1]]},
   dfcc:{name:"DFCC Bank",short:"DFCC",color:"#c8102e",page:"https://www.dfcc.lk/en/visa-offers",cover:"Full Sri Lanka listing; includes Standard Chartered cards",
-    cards:[["Visa Classic / Gold","visa","gold"],["Visa Platinum","visa","platinum"],["Visa Signature","visa","signature"],["Visa Infinite","visa","infinite"],["Standard Chartered Visa Infinite","visa","infinite"]]},
+    cards:[["Visa Classic / Gold","visa","gold"],["Visa Platinum","visa","platinum"],["Visa Signature","visa","signature"],["Visa Infinite","visa","infinite"],["Standard Chartered Visa Infinite","visa","infinite"],["SriLankan Airlines Visa Platinum","visa","platinum",0,"sla"]]},
   ndb:{name:"NDB Bank",short:"NDB",color:"#00843d",page:"https://www.ndbbank.com/cards/card-offers",cover:"Main dining, hotel, fashion and supermarket offers; full list on NDB's page",
     cards:[["Visa Classic / Gold","visa","gold"],["Visa Platinum","visa","platinum"],["Visa Signature","visa","signature"],["Visa Infinite","visa","infinite"],["Privilege Banking Card","visa","signature",1]]},
   peoples:{name:"People's Bank",short:"People's",color:"#8a1c3b",page:"https://www.peoplesbank.lk/promotions/",cover:"Main dining and hotel offers; full list on People's Bank's page",
@@ -269,7 +269,7 @@ const CATS={dining:"Dining",supermarket:"Supermarkets",fashion:"Fashion",hotels:
 const DAYN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 const ELIG={all:b=>`All ${b} credit cards`,mc:b=>`${b} Mastercard credit cards`,visa:b=>`${b} Visa cards`,mcvisa:b=>`${b} Mastercard & Visa credit cards`,
   plat:b=>`${b} Platinum, Signature & Infinite`,sigworld:b=>`${b} Signature, World & Infinite`,siginf:b=>`${b} Visa Signature & Infinite`,inf:b=>`${b} Visa Infinite only`,pb:b=>`${b} Private Banking cards`,
-  ultra:b=>`${b} Mastercard & Visa credit, Amex Platinum Ultramiles`,sigamex:b=>`${b} Signature, World, Infinite & Amex Ultramiles`};
+  ultra:b=>`${b} Mastercard & Visa credit, Amex Platinum Ultramiles`,sigamex:b=>`${b} Signature, World, Infinite & Amex Ultramiles`,sla:b=>`SriLankan Airlines ${b} Visa Platinum only`};
 const TABS=[["all","All offers"],["wallet","My wallet"],["today","Today"],["ending","Ending soon"],["compare","Compare merchants"],["saved","Saved"]];
 
 const TODAY=new Date(); TODAY.setHours(0,0,0,0);
@@ -300,6 +300,7 @@ function fits(card,elig){
     case "inf":return tier==="infinite"; case "pb":return !!pb;
     case "ultra":return net==="mc"||net==="visa"||(net==="amex"&&tier==="platinum");
     case "sigamex":return ["signature","world","infinite"].includes(tier)||(net==="amex"&&tier==="platinum");
+    case "sla":return card[4]==="sla";
   }return false;
 }
 const cardOf=w=>BANKS[w.bank].cards[w.i];
