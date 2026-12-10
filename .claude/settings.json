@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:www.boc.lk)",
+      "WebFetch(domain:boc.lk)",
+      "WebFetch(domain:www.nationstrust.com)",
+      "WebFetch(domain:nationstrust.com)",
+      "WebFetch(domain:www.dfcc.lk)",
+      "WebFetch(domain:dfcc.lk)",
+      "WebFetch(domain:properties.dfcc.lk)",
+      "WebFetch(domain:www.seylan.lk)",
+      "WebFetch(domain:seylan.lk)",
+      "WebFetch(domain:card-offers.lk)",
+      "WebFetch(domain:www.card-offers.lk)",
+      "WebFetch(domain:www.sampath.lk)",
+      "WebFetch(domain:www.combank.lk)",
+      "WebFetch(domain:www.hnb.lk)",
+      "WebFetch(domain:www.ndbbank.com)",
+      "WebFetch(domain:www.peoplesbank.lk)",
+      "Bash(node scripts/build-pages.js)"
+    ]
+  }
+}
