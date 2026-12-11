@@ -69,7 +69,7 @@ function category(ldCat, name) {
 function eligibility(bank, cards, eligText) {
   const t = (eligText || "").toLowerCase();
   const premium = /premium/i.test(cards);
-  const visa = /visa/i.test(cards), mc = /mastercard/i.test(cards), amex = /amex|american express/i.test(cards);
+  const visa = /visa/i.test(cards), mc = /mastercard/i.test(cards), amex = /\bamex\b|american express/i.test(cards);
   if (/private banking|privilege banking/.test(t)) return "pb";
   const onlyInfinite = /infinite/.test(t) && !/(signature|platinum|world|gold|classic|titanium|all )/.test(t);
   if (onlyInfinite) return "inf";
@@ -88,7 +88,7 @@ function eligibility(bank, cards, eligText) {
 }
 
 function discount(bigDeal, name) {
-  if (bigDeal) return bigDeal.replace(/\s*off\s*$/i, "").replace(/^up to/i, "Up to").trim() || bigDeal;
+  if (bigDeal) return bigDeal.replace(/\s*off\b.*$/i, "").replace(/^up to/i, "Up to").trim() || bigDeal;
   const n = name || "";
   let m = n.match(/(up to\s*)?\d+(\.\d+)?%/i);
   if (m && !/^0%/.test(m[0].replace(/up to\s*/i, ""))) return (m[1] ? "Up to " : "") + m[0].replace(/up to\s*/i, "");
