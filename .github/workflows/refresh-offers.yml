@@ -1,11 +1,34 @@
 name: Refresh offers
 on:
+  schedule:
+    - cron: "17 0 * * *"   # 05:47 Sri Lanka time, every day
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/collect-offers.js", ".github/workflows/refresh-offers.yml"]
 permissions:
   contents: write
+concurrency:
+  group: refresh-offers
+  cancel-in-progress: false
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
-      - run: echo "placeholder, collector coming next"
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Collect offers
+        run: node scripts/collect-offers.js
+      - name: Rebuild pages
+        run: node scripts/build-pages.js
+      - name: Publish
+        run: |
+          git config user.name "OfferWallet bot"
+          git config user.email "pavithrabearsupply@users.noreply.github.com"
+          git add -A offers.json data banks categories amex-offers ending-soon sitemap.xml robots.txt
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Daily offer refresh $(TZ=Asia/Colombo date +%F)"
+          git pull --rebase origin main
+          git push origin main

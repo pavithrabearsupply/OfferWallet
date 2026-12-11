@@ -269,7 +269,7 @@ const CATS={dining:"Dining",supermarket:"Supermarkets",fashion:"Fashion",hotels:
 const DAYN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 const ELIG={all:b=>`All ${b} credit cards`,mc:b=>`${b} Mastercard credit cards`,visa:b=>`${b} Visa cards`,mcvisa:b=>`${b} Mastercard & Visa credit cards`,
   plat:b=>`${b} Platinum, Signature & Infinite`,sigworld:b=>`${b} Signature, World & Infinite`,siginf:b=>`${b} Visa Signature & Infinite`,inf:b=>`${b} Visa Infinite only`,pb:b=>`${b} Private Banking cards`,
-  ultra:b=>`${b} Mastercard & Visa credit, Amex Platinum Ultramiles`,sigamex:b=>`${b} Signature, World, Infinite & Amex Ultramiles`,sla:b=>`SriLankan Airlines ${b} Visa Platinum only`};
+  ultra:b=>`${b} Mastercard & Visa credit, Amex Platinum Ultramiles`,sigamex:b=>`${b} Signature, World, Infinite & Amex Ultramiles`,sla:b=>`SriLankan Airlines ${b} Visa Platinum only`,amex:b=>`${b} American Express cards`};
 const TABS=[["all","All offers"],["wallet","My wallet"],["today","Today"],["ending","Ending soon"],["compare","Compare merchants"],["saved","Saved"]];
 
 const TODAY=new Date(); TODAY.setHours(0,0,0,0);
@@ -301,6 +301,7 @@ function fits(card,elig){
     case "ultra":return net==="mc"||net==="visa"||(net==="amex"&&tier==="platinum");
     case "sigamex":return ["signature","world","infinite"].includes(tier)||(net==="amex"&&tier==="platinum");
     case "sla":return card[4]==="sla";
+    case "amex":return net==="amex";
   }return false;
 }
 const cardOf=w=>BANKS[w.bank].cards[w.i];
