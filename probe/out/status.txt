@@ -1,0 +1,7 @@
+1 403 919 https://www.boc.lk/personal-banking/card-offers
+2 403 919 https://www.nationstrust.com/promotions
+3 200 1489350 https://www.dfcc.lk/en/visa-offers
+4 200 6753460 https://www.seylan.lk/promotions
+5 200 47985 https://card-offers.lk/banks/sampath/dining/
+6 200 573066 https://card-offers.lk/sitemap.xml
+7 200 27651 https://card-offers.lk/offers/sampath-25-discount-at-street-burger/
