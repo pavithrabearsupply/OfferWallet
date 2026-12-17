@@ -2717,6 +2717,7 @@
 {"bank":"ndb","merchant":"Erosha Traders (pvt) ltd","cat":"home","disc":"Up to 35%","detail":"Selected tyres only · Min bill Rs 25,000","ends":"2026-12-31","url":"https://www.ndbbank.com/cards/card-offers/offer-details/328","elig":"all","days":[]},
 {"bank":"ndb","merchant":"Sterling Aftercare","cat":"home","disc":"Up to 30%","detail":"Min bill Rs 25,000","ends":"2026-12-31","url":"https://www.ndbbank.com/cards/card-offers/offer-details/10650","elig":"all","days":[]},
 {"bank":"ndb","merchant":"Piyarathna Tex","cat":"fashion","disc":"20%","detail":"On 19 & 20 Dec","ends":"2026-12-20","url":"https://www.ndbbank.com/cards/card-offers/offer-details/226","elig":"all","days":[]},
+{"bank":"hnb","merchant":"Jetwing Hotels","cat":"hotels","disc":"25%","detail":"","ends":"2027-02-28","url":"https://www.hnb.lk/card-promotion","elig":"all","days":[]},
 {"bank":"hnb","merchant":"All HNB offers","cat":"other","disc":"See list","detail":"Full list on HNB's promotions page","ends":null,"url":"https://www.hnb.lk/personal/promotions/card-promotions","elig":"all","days":[]},
 {"bank":"combank","merchant":"All ComBank offers","cat":"other","disc":"See list","detail":"Seasonal and year-round offers on the bank's page","ends":null,"url":"https://www.combank.lk/rewards-promotions","elig":"all","days":[]},
 {"bank":"sampath","merchant":"All Sampath offers","cat":"other","disc":"See list","detail":"Full list on Sampath's offers page","ends":null,"url":"https://www.sampath.lk/sampath-cards/credit-card-offer","elig":"all","days":[]},
