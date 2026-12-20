@@ -122,6 +122,7 @@ tr.top{background:#fffaf1}
 .utr{font:600 16px var(--mono);color:#5a3fd0;text-align:right}
 .small{font-size:13px;color:var(--muted);line-height:1.6;margin:12px 4px 0}
 details{margin-top:28px}
+.explain{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px;align-items:flex-start}.ex1{flex:3 1 460px;padding:20px 22px;min-width:0}.exs{flex:2 1 320px;display:flex;flex-direction:column;gap:16px}.ex2{padding:18px 20px}.explain h3{font-family:var(--display);font-size:17px;margin:0}.explain p,.explain li{font-size:14px;color:var(--muted);line-height:1.6;margin:8px 0 0}.explain ul{margin:4px 0 0;padding-left:18px}table.mini{min-width:420px;font-size:14px}table.mini th,table.mini td{padding:9px 12px}.up{color:#1d6b3f}.dn{color:#b3261e}
 summary{cursor:pointer;font-weight:600;font-size:16px;min-height:44px;display:flex;align-items:center}
 .how{font-size:14px;color:var(--muted);line-height:1.65;max-width:860px}
 .how li{margin:6px 0}
@@ -222,6 +223,23 @@ footer.f a{margin-right:14px}
     <p class="small" id="utnote"></p>
   </section>
 
+  <section class="blk" id="stx" aria-labelledby="stx-h">
+    <div class="shead"><div><h2 id="stx-h">How the stock market figures work</h2><p id="stxp"></p></div></div>
+    <div class="explain">
+      <div class="card ex1">
+        <h3>Typical return for your time period</h3>
+        <p id="stx1"></p>
+        <div class="tbl" style="margin-top:12px"><table class="mini"><thead><tr><th scope="col">Time period</th><th scope="col" class="num">Stretches</th><th scope="col" class="num">Typical a year</th><th scope="col" class="num">Worst</th><th scope="col" class="num">Best</th></tr></thead><tbody id="sttab"></tbody></table></div>
+        <p class="small" style="margin:10px 0 0">Share price changes only. Dividends are added on top (see Dividends). Under a year, the 1-year figures are scaled down.</p>
+      </div>
+      <div class="exs">
+        <div class="card ex2"><h3>Why not one average for every period?</h3><p id="stx2"></p></div>
+        <div class="card ex2"><h3>Dividends</h3><p id="stx3"></p></div>
+        <div class="card ex2"><h3>Keep in mind</h3><ul id="stx4"></ul></div>
+      </div>
+    </div>
+  </section>
+
   <details>
     <summary>How these numbers are worked out</summary>
     <ul class="how" id="how"></ul>
@@ -273,7 +291,8 @@ function planText(b,m,t){const p=fdPlan(b,m,t).path,c={};p.forEach(T=>c[T]=(c[T]
   return Object.keys(c).map(Number).sort((a,b2)=>b2-a).map(T=>termName(T)+" FD at "+b.rates[T].toFixed(2)+"%"+(c[T]>1?" ×"+c[T]:"")).join(" + ")}
 function bestBank(m,t){const ok=D.fd.banks.filter(b=>fdPlan(b,m,t||0).g>0);return ok.reduce((a,b)=>fdPlan(b,m,t||0).g>fdPlan(a,m,t||0).g?b:a)}
 function utGrowT(f,x,r,m,t){const yrs=m/12;if(f.type==="bal"||f.type==="eq"){const e=x*Math.pow(1+r,yrs);return e>x?x+(e-x)*(1-D.tax.cgt/100):e}return x*Math.pow(1+r*(1-t),yrs)}
-function stockGrow(x,m,k){const n=Math.max(1,Math.round(m/12)),s=ST[Math.min(n,15)];const r=s[k];return x*Math.pow(1+r,m/12)}
+function divNet(){return D.stocks.divYield/100*(1-D.stocks.divTax/100)}
+function stockGrow(x,m,k){const n=Math.max(1,Math.round(m/12)),s=ST[Math.min(n,15)];const r=s[k]+divNet();return x*Math.pow(1+r,m/12)}
 
 function setup(){
   ST=stockStats();
@@ -294,11 +313,19 @@ function setup(){
   $("how").innerHTML=[
     `<li><b>Fixed deposits</b>: for your time period we pick the best way to cover it with the bank's own terms (3 and 6 months, 1, 2, 3 and 5 years), with interest paid at maturity. For example, 2 years uses a 2-year FD if that pays more than two 1-year FDs, and 4 years might be a 3-year then a 1-year FD. Any follow-on deposit is assumed to get today's rate. Rates as of ${fd8(D.fd.asOf)}.</li>`,
     `<li><b>Unit trusts</b>: for money market, income and gilt funds we use the fund's 2025 return, because these track current interest rates. For balanced and equity funds we use the 5-year average, because single years swing widely. Range uses the fund's own best and worst periods since 2021. Figures from the Unit Trust Association of Sri Lanka.</li>`,
-    `<li><b>Stock market</b> uses the ${esc(D.stocks.index)} from ${ST.first} to ${ST.last}. For your time period we take every past period of the same length (for example every 10-year stretch) and show the middle one as typical, with the worst and best as the range. Typical single year: ${pc(s1.med)}; typical 10 years: ${pc(s10.med)} a year. ${esc(D.stocks.note)}</li>`,
+    `<li><b>Stock market</b> uses the ${esc(D.stocks.index)} from ${ST.first} to ${ST.last}. For your time period we take every past period of the same length (for example every 10-year stretch) and show the middle one as typical, with the worst and best as the range. Typical single year: ${pc(s1.med)}; typical 10 years: ${pc(s10.med)} a year, plus dividends. See "How the stock market figures work" above.</li>`,
     `<li><b>Inflation</b>: latest is ${D.inflation.latest}% (${esc(D.inflation.measure)}, ${esc(D.inflation.month)}). The Central Bank's target is ${D.inflation.target}%. Real gain is what your money is worth in today's prices.</li>`,
-    `<li><b>Tax</b>: FD interest and the interest earned inside money market, income and gilt funds are taxed at your income tax rate (the first Rs 1.8M of yearly income is tax-free, then 6% to 36%). Banks deduct ${D.tax.ait}% upfront and the difference is settled on your tax return. For balanced and equity unit trusts, the gain when you sell your units is taxed as a capital gain at ${D.tax.cgt}% (small gains under Rs 50,000, with total gains under Rs 600,000 a year, are exempt; we don't apply that exemption). Gains on shares listed on the Colombo Stock Exchange are not taxed. Dividends have 15% taken at source, but the index figures used here already leave dividends out. Interest that is taxed each year is assumed to be taxed as it is earned, so less of it compounds. <a href="${esc(D.tax.sources[0])}" target="_blank" rel="noopener">Interest tax</a> · <a href="${esc(D.tax.sources[1])}" target="_blank" rel="noopener">income tax slabs</a> · <a href="${esc(D.tax.sources[2])}" target="_blank" rel="noopener">unit trust tax</a> · <a href="${esc(D.tax.sources[3])}" target="_blank" rel="noopener">capital gains tax</a>.</li>`,
+    `<li><b>Tax</b>: FD interest and the interest earned inside money market, income and gilt funds are taxed at your income tax rate (the first Rs 1.8M of yearly income is tax-free, then 6% to 36%). Banks deduct ${D.tax.ait}% upfront and the difference is settled on your tax return. For balanced and equity unit trusts, the gain when you sell your units is taxed as a capital gain at ${D.tax.cgt}% (small gains under Rs 50,000, with total gains under Rs 600,000 a year, are exempt; we don't apply that exemption). Gains on shares listed on the Colombo Stock Exchange are not taxed. Dividends on shares have 15% tax taken at source, which is final; we take it off the dividend yield. Interest that is taxed each year is assumed to be taxed as it is earned, so less of it compounds. <a href="${esc(D.tax.sources[0])}" target="_blank" rel="noopener">Interest tax</a> · <a href="${esc(D.tax.sources[1])}" target="_blank" rel="noopener">income tax slabs</a> · <a href="${esc(D.tax.sources[2])}" target="_blank" rel="noopener">unit trust tax</a> · <a href="${esc(D.tax.sources[3])}" target="_blank" rel="noopener">capital gains tax</a>.</li>`,
     `<li>Sources: <a href="${esc(D.fd.sources[0])}" rel="noopener" target="_blank">FD rate comparison</a>, bank rate pages linked in the table, <a href="${esc(D.funds.source)}" rel="noopener" target="_blank">UTASL fund performance</a>, <a href="${esc(D.stocks.sources[0])}" rel="noopener" target="_blank">ASPI history</a>, <a href="${esc(D.inflation.source)}" rel="noopener" target="_blank">CBSL inflation</a>.</li>`
   ].join("");
+  const c=D.stocks.closes,yl=Object.keys(c).map(Number).sort((a,b)=>a-b),f0=yl[0],fl=yl[yl.length-1],cg=Math.pow(c[fl]/c[f0],1/(fl-f0))-1;
+  const big=yl.slice(1).map(y=>[y,c[y]/c[y-1]-1]).sort((a,b)=>b[1]-a[1]).slice(0,3).sort((a,b)=>a[0]-b[0]);
+  $("stxp").textContent=`Based on the ${D.stocks.index} at the end of every year from ${f0} to ${fl}: ${fl-f0} years of real returns.`;
+  $("stx1").textContent=`For the time you pick, we look at every past stretch of that length. For 5 years that is ${f0}–${f0+5}, ${f0+1}–${f0+6}, and so on up to ${fl-5}–${fl}. We work out the yearly return for each stretch and use the middle one as typical. The worst and best stretches give the range under "Your mix".`;
+  $("sttab").innerHTML=[1,2,3,5,10,15].map(n=>{const x=ST[n];return `<tr><th scope="row" style="font-weight:600">${n} year${n>1?"s":""}</th><td class="num">${x.count}</td><td class="num" style="font-weight:600">${pc(x.med)}</td><td class="num ${x.lo<0?"dn":"up"}">${x.lo>=0?"+":""}${pc(x.lo)}</td><td class="num up">+${pc(x.hi)}</td></tr>`}).join("");
+  $("stx2").textContent=`Sri Lankan shares move in big jumps: long flat or falling spells, then huge years like ${big.map(b=>b[0]+" (+"+Math.round(b[1]*100)+"%)").join(", ")}. So the typical single year is only ${pc(ST[1].med)}, even though the market grew about ${pc(cg)} a year overall from ${f0} to ${fl}. Holding longer has made returns steadier: ${ST[10].lo>=0?"no 10-year stretch lost money":"even 10-year stretches varied a lot"}, while single years ranged from ${pc(ST[1].lo)} to +${pc(ST[1].hi)}.`;
+  $("stx3").textContent=`The index tracks share prices only, but shareholders also get dividends. We add a typical dividend yield of ${D.stocks.divYield.toFixed(2)}% a year (the market's yield at the end of 2025), less the ${D.stocks.divTax}% dividend tax taken at source, so ${pc(divNet())} a year on top of price growth. Gains on listed shares themselves are not taxed.`;
+  $("stx4").innerHTML=[`Stockbroker fees of roughly 1.1% each time you buy or sell aren't taken off.`,`The stretches overlap, so they aren't independent samples, and ${fl-f0} years is a short history for a market this jumpy. The ranges show what has happened, not what can't happen.`,`The current year is added once it ends, so recent months aren't in these figures yet.`,`Dividend yields change over time; ${D.stocks.divYield.toFixed(2)}% is one recent reading, not a promise.`].map(t=>`<li>${t}</li>`).join("");
   $("upd").textContent="Rates checked "+fd8(D.updated);
   $("hstats").innerHTML=`<span><b>${D.fd.banks.length}</b> banks' FD rates</span><span><b>${D.fd.specials.length}</b> special deposits</span><span><b>${D.funds.list.length}</b> unit trusts</span><span>Inflation <b>${D.inflation.latest}%</b></span><span>Updated ${fd8(D.updated)}</span>`;
   $("utnote").textContent=`Returns are after fees, as reported to the Unit Trust Association of Sri Lanka (${D.funds.asOf}). Check each fund's fact sheet for fees and minimum investment.`;
@@ -327,7 +354,7 @@ function render(){
   const defl=Math.pow(1+inf,yrs);
   const t=S.tax/100;
   document.querySelectorAll("#tax .chip").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.tax===S.tax));
-  const tn=D.tax.rates.find(x=>x.v===S.tax);$("taxn").textContent=(tn&&tn.note?tn.note+" ":"")+"Applies to FD and money market, income and gilt fund interest. Balanced and equity funds: "+D.tax.cgt+"% capital gains tax. Shares: no tax on gains.";
+  const tn=D.tax.rates.find(x=>x.v===S.tax);$("taxn").textContent=(tn&&tn.note?tn.note+" ":"")+"Applies to FD and money market, income and gilt fund interest. Balanced and equity funds: "+D.tax.cgt+"% capital gains tax. Shares: no tax on gains, "+D.stocks.divTax+"% on dividends.";
   const pre=fdGrow(bank,fa,m)+ua*Math.pow(1+ue,yrs)+stockGrow(sa,m,"med");
   const gF=fdGrowT(bank,fa,m,t),gU=utGrowT(f,ua,ue,m,t),gS=stockGrow(sa,m,"med"),mix=gF+gU+gS;
   const lo=gF+utGrowT(f,ua,ur[0],m,t)+stockGrow(sa,m,"lo"),hi=gF+utGrowT(f,ua,ur[1],m,t)+stockGrow(sa,m,"hi");
@@ -337,7 +364,7 @@ function render(){
   $("pf").textContent=short(gF);$("pu").textContent=short(gU);$("ps").textContent=short(gS);
   $("mrng").innerHTML=`Based on past periods, this mix could end between <b>${short(lo)}</b> and <b>${short(hi)}</b>.`;
   const sAll=stockGrow(amt,m,"med"),fAll=fdGrowT(bank,amt,m,t),uAll=utGrowT(f,amt,ue,m,t);
-  const A=[["FD","var(--fd)",fAll,"After tax · fixed rate, "+bank.name,"Low","r-low"],["unit trust","var(--ut)",uAll,"After tax · "+f.mgr+" "+f.name,"Medium","r-med"],["stocks","var(--st)",sAll,"No tax on share gains · typical "+(m<=12?"1-year":Math.round(yrs)+"-year")+" period: "+pc(ST[Math.min(Math.max(1,Math.round(yrs)),15)].med)+" a year","High","r-high"]];
+  const A=[["FD","var(--fd)",fAll,"After tax · fixed rate, "+bank.name,"Low","r-low"],["unit trust","var(--ut)",uAll,"After tax · "+f.mgr+" "+f.name,"Medium","r-med"],["stocks","var(--st)",sAll,"Typical "+(m<=12?"1-year":Math.round(yrs)+"-year")+" period: "+pc(ST[Math.min(Math.max(1,Math.round(yrs)),15)].med)+" + "+pc(divNet())+" dividends a year","High","r-high"]];
   $("alls").innerHTML=A.map(a=>{const r=a[2]/defl-amt;return `<div class="card"><div class="t"><i class="dot" style="background:${a[1]}"></i><span style="white-space:nowrap">All in ${a[0]}</span><span class="risk ${a[5]}" style="margin-left:auto">${a[4]} risk</span></div><div class="v">${short(a[2])}</div><div class="s">${esc(a[3])}</div><div class="rg"><span>Real gain after inflation</span><b class="${r>=0?"pos":"neg"}">${sg(r)}</b></div></div>`}).join("");
   const steps=m<=12?[3,6,9,12].filter(x=>x<=m):Array.from({length:m/12},(_,i)=>(i+1)*12);
   const max=Math.max(mix,1);

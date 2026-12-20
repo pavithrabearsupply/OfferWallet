@@ -343,7 +343,7 @@
  },
  "stocks": {
   "index": "CSE All Share Price Index (ASPI)",
-  "note": "Price index, so dividends (about 2.6% a year at end-2025) are not included.",
+  "note": "Price index plus a typical dividend yield of 2.62% a year (CSE dividend yield at end-2025), after 15% dividend tax.",
   "closes": {
    "1993": 974.24,
    "1994": 986.73,
@@ -382,7 +382,10 @@
   "sources": [
    "https://en.wikipedia.org/wiki/All_Share_Price_Index",
    "https://www.ft.lk/financial-services/CSE-ends-year-on-the-up-ASPI-gains-42-in-2025-and-generates-Rs-2-4-t-value/42-786362"
-  ]
+  ],
+  "divYield": 2.62,
+  "divTax": 15,
+  "divSource": "https://www.ft.lk/front-page/CSE-remains-lucrative-investment-avenue-Softlogic-Stockbrokers/44-786852"
  },
  "inflation": {
   "latest": 9.4,
