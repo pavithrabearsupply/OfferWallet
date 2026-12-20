@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Best FD Rates in Sri Lanka & Investment Calculator | OfferWallet</title>
+<meta name="description" content="Compare fixed deposit rates from every major Sri Lankan bank, special 100 to 400 day deposits, unit trust returns and the stock market. See what your money could grow to, after inflation.">
+<link rel="canonical" href="https://offerwallet.online/invest/">
+<meta property="og:type" content="website"><meta property="og:title" content="Invest money · FD rates, unit trusts and the stock market | OfferWallet"><meta property="og:description" content="Every bank's FD rate, unit trust returns and what the Colombo stock market has returned, side by side for your amount and time."><meta property="og:url" content="https://offerwallet.online/invest/"><meta property="og:image" content="https://offerwallet.online/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WB9LKB3WFP"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-WB9LKB3WFP');</script>
+<meta name="theme-color" content="#0e4a57">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{--bg:#f3f5f8;--surface:#fff;--surface2:#f8f9fb;--ink:#14192b;--muted:#5d6579;--line:#e1e5ee;--brand:#0e4a57;--hero-muted:#b9d6db;--saffron:#f2a33a;--accent:#0f7c8a;--accent-soft:#dff2f4;--fd:#2f6ed4;--ut:#7457e6;--st:#f2a33a;--display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}a:hover{color:var(--brand)}
+button,select,input{font-family:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.hero{background:var(--brand);color:#fff;padding:18px 0 64px}
+.topnav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:20px;color:#fff;text-decoration:none}
+.logo svg{width:30px;height:30px}.logo b{color:var(--saffron)}
+.tabs2{display:flex;gap:4px;background:rgba(255,255,255,.08);padding:4px;border-radius:999px}
+.tabs2 a{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:var(--hero-muted);text-decoration:none;padding:10px 18px;border-radius:999px;min-height:44px}
+.tabs2 a:hover{color:#fff}.tabs2 a[aria-current]{background:#fff;color:var(--brand)}
+.tabs2 svg{width:16px;height:16px}
+.hero h1{font-family:var(--display);font-size:clamp(30px,5vw,46px);line-height:1.08;letter-spacing:-.02em;margin:34px 0 0;max-width:760px}
+.hero h1 em{font-style:normal;color:var(--saffron)}
+.hero p{color:var(--hero-muted);font-size:17px;line-height:1.55;margin:12px 0 0;max-width:680px}
+main{margin-top:-30px;padding-bottom:64px}
+.grid{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px}
+.plan{flex:1 1 340px;padding:24px;box-shadow:0 6px 24px rgba(14,74,87,.08);border:0;display:flex;flex-direction:column;gap:22px}
+.res{flex:2 1 540px;display:flex;flex-direction:column;gap:18px;min-width:0}
+h2{font-family:var(--display);margin:0}
+.plan h2{font-size:20px}
+.lbl{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:8px}
+.lbl b{color:var(--brand);font-size:15px}
+.amt{display:flex;align-items:center;border:1px solid #d5dbe6;border-radius:12px;padding:0 14px;min-height:52px;background:#fff}
+.amt span{color:var(--muted);font-weight:500}
+.amt input{border:0;outline:0;font:600 20px var(--body);padding:12px 8px;width:100%;color:var(--ink);background:transparent}
+.amt:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+input[type=range]{width:100%;accent-color:var(--brand);height:28px;margin:0}
+.ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:500 14px var(--body);padding:9px 14px;min-height:44px;border-radius:999px;border:1px solid #d5dbe6;background:#fff;color:var(--ink);cursor:pointer;white-space:nowrap}
+.chip.sm{font-size:13px;padding:8px 12px}
+.chip[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.chip:focus-visible,.step:focus-visible,select:focus-visible{outline:3px solid var(--accent-soft);outline-offset:1px}
+.bar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:var(--st)}
+.bar i{display:block;height:100%}
+.alloc{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.arow{display:flex;align-items:center;gap:10px}
+.dot{width:10px;height:10px;border-radius:2px;flex:none}
+.aname{flex:1;font-size:14px;min-width:0}.aname b{font-weight:600}.aname small{display:block;font-size:12px;color:var(--muted)}
+.risk{display:inline-block;margin-left:6px;font-size:11px;font-weight:600;padding:2px 7px;border-radius:999px;vertical-align:1px;white-space:nowrap}
+.r-low{background:#e3f4ea;color:#1d6b3f}.r-lm{background:#e8eefc;color:#24479a}.r-med{background:#fff1d9;color:#7a4a00}.r-high{background:#fde4df;color:#9a2a17}
+.step{width:44px;height:44px;border-radius:12px;border:1px solid #d5dbe6;background:#fff;font:600 20px var(--body);color:var(--brand);cursor:pointer}
+.step:disabled{opacity:.4;cursor:default}
+.pct{width:44px;text-align:center;font-weight:700}
+.box{background:var(--surface2);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:14px}
+select{width:100%;min-height:46px;border:1px solid #d5dbe6;border-radius:12px;padding:0 10px;font-size:14px;background:#fff;color:var(--ink)}
+.note{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.45}
+.mix{background:var(--brand);color:#fff;border-radius:18px;padding:24px 26px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.kick{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--hero-muted)}
+.big{font:700 44px var(--display);margin-top:6px;line-height:1.05}
+.gain{font-size:16px;font-weight:600;color:#8fe0b0}
+.real{margin-top:14px;background:rgba(255,255,255,.08);border-radius:12px;padding:12px 14px;max-width:330px;font-size:15px}
+.real small{display:block;font-size:12px;color:var(--hero-muted);margin-bottom:4px}
+.parts{display:flex;flex-direction:column;gap:8px;font-size:14px;min-width:250px;justify-content:center;flex:1 1 250px}
+.parts div{display:flex;justify-content:space-between;gap:16px}
+.parts span{display:flex;align-items:center;gap:8px;color:var(--hero-muted)}
+.parts .rng{border-top:1px solid rgba(255,255,255,.18);padding-top:8px;color:var(--hero-muted);font-size:13px;display:block}
+.parts .rng b{color:#fff}
+.alls{display:flex;gap:14px;flex-wrap:wrap}
+.alls .card{flex:1 1 200px;padding:16px 18px}
+.alls .t{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--muted)}
+.alls .v{font:700 26px var(--display);margin-top:6px}
+.alls .s{font-size:13px;color:var(--muted)}
+.alls .rg{font-size:13px;color:var(--muted);margin-top:8px;padding-top:8px;border-top:1px solid #eef1f6}
+.pos{color:#1d6b3f}.neg{color:#b3261e}
+.chart{padding:22px}
+.chead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--muted)}.legend span{display:flex;align-items:center;gap:6px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:220px;margin-top:22px;border-bottom:1px solid var(--line);padding:0 4px}
+.col{flex:1 1 0;max-width:70px;margin:0 auto;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.col i{display:block}
+.col i:first-child{border-radius:4px 4px 0 0}
+.xl{display:flex;gap:8px;padding:8px 4px 0;font-size:12px;color:var(--muted)}
+.xl div{flex:1 1 0;max-width:70px;margin:0 auto;text-align:center}.xl b{display:block;color:var(--ink);font-size:11px}
+section.blk{margin-top:48px}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.shead h2{font-size:28px}.shead p{margin:6px 0 0;font-size:15px;color:var(--muted);max-width:680px;line-height:1.5}
+.termrow{display:flex;gap:22px;flex-wrap:wrap;margin-top:18px;align-items:flex-end}
+.glabel{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.special{background:#fff7ea;border:1px solid #f6d7a4;border-radius:16px;padding:10px 12px}
+.special .glabel{color:#7a4a00}
+.tbl{overflow-x:auto;margin-top:14px}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:15px;min-width:640px}
+th,td{border-bottom:1px solid var(--line);padding:13px 16px;text-align:left}
+thead th{background:var(--surface2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+.num{text-align:right}
+.rate{font:600 16px var(--mono);color:var(--brand);text-align:right}
+.bk{display:flex;align-items:center;gap:10px}
+.bk i{width:34px;height:34px;border-radius:9px;background:var(--accent-soft);color:var(--brand);font:700 11px var(--body);display:flex;align-items:center;justify-content:center;font-style:normal;flex:none}
+.bk small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+.best{font-size:11px;font-weight:600;background:#fde6c4;color:#3a2300;padding:3px 8px;border-radius:999px;white-space:nowrap}
+tr.top{background:#fffaf1}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:18px}
+.types .card{padding:14px 16px}
+.types b{font-size:15px}.types p{font-size:13px;color:var(--muted);margin:6px 0 0;line-height:1.45}
+.utr{font:600 16px var(--mono);color:#5a3fd0;text-align:right}
+.small{font-size:13px;color:var(--muted);line-height:1.6;margin:12px 4px 0}
+details{margin-top:28px}
+summary{cursor:pointer;font-weight:600;font-size:16px;min-height:44px;display:flex;align-items:center}
+.how{font-size:14px;color:var(--muted);line-height:1.65;max-width:860px}
+.how li{margin:6px 0}
+footer.f{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 40px;font-size:13px;color:var(--muted)}
+footer.f a{margin-right:14px}
+.err{background:#fde4df;color:#9a2a17;padding:14px;border-radius:12px}
+@media (max-width:560px){.wrap{padding:0 16px}.big{font-size:36px}.tabs2{width:100%}.tabs2 a{flex:1;justify-content:center;padding:10px 8px}.hero h1{margin-top:24px}.shead h2{font-size:24px}}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1219;--surface:#161d27;--surface2:#1b2430;--ink:#e9edf4;--muted:#a3acbd;--line:#283243;--accent-soft:#16343a}.amt,.chip,.step,select{background:var(--surface);color:var(--ink);border-color:#34404f}.special{background:#2a2213;border-color:#5a4520}.special .glabel{color:#f2c27a}tr.top{background:#221d12}.alls .rg{border-color:var(--line)}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <nav class="topnav" aria-label="Main">
+      <a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="8" width="26" height="19" rx="4" fill="#f2a33a"/><rect x="6" y="4" width="18" height="8" rx="2" fill="#fff" opacity=".85" transform="rotate(-8 15 8)"/><rect x="18" y="14" width="11" height="7" rx="3" fill="#0e4a57"/><circle cx="22" cy="17.5" r="1.6" fill="#f2a33a"/></svg>Offer<b>Wallet</b></a>
+      <div class="tabs2">
+        <a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7M12 7H8a2.5 2.5 0 1 1 0-5c3 0 4 5 4 5zM12 7h4a2.5 2.5 0 1 0 0-5c-3 0-4 5-4 5z"/></svg>Save money</a>
+        <a href="/invest/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Invest money</a>
+      </div>
+    </nav>
+    <h1>What could your money <em>grow to?</em></h1>
+    <p>Mix fixed deposits, unit trusts and the stock market, and see what your money could become from 3 months to 15 years, before and after inflation.</p>
+  </div>
+</header>
+
+<main class="wrap" id="app">
+  <div class="grid">
+    <section class="card plan" aria-labelledby="plan-h">
+      <h2 id="plan-h">Your plan</h2>
+      <div>
+        <label class="lbl" for="amt">Amount to invest</label>
+        <div class="amt"><span>Rs</span><input id="amt" inputmode="numeric" autocomplete="off" value="1,000,000"></div>
+      </div>
+      <div>
+        <label class="lbl" for="hz"><span>How long</span><b id="hzl">5 years</b></label>
+        <input id="hz" type="range" min="0" max="17" step="1" value="7">
+        <div class="ticks"><span>3 months</span><span>1 year</span><span>15 years</span></div>
+        <div class="chips" id="hq" style="margin-top:10px"></div>
+      </div>
+      <div>
+        <div class="lbl"><span>Split your money</span></div>
+        <div class="bar" aria-hidden="true"><i id="bfd" style="background:var(--fd)"></i><i id="but" style="background:var(--ut)"></i></div>
+        <div class="alloc">
+          <div class="arow"><span class="dot" style="background:var(--fd)"></span><span class="aname"><b>Fixed deposit</b><span class="risk r-low">Low risk</span><small id="afd"></small></span><button class="step" id="fdm" aria-label="Less in fixed deposit">−</button><span class="pct" id="pfd" aria-live="polite"></span><button class="step" id="fdp" aria-label="More in fixed deposit">+</button></div>
+          <div class="arow"><span class="dot" style="background:var(--ut)"></span><span class="aname"><b>Unit trust</b><span class="risk r-med">Medium risk</span><small id="aut"></small></span><button class="step" id="utm" aria-label="Less in unit trust">−</button><span class="pct" id="put" aria-live="polite"></span><button class="step" id="utp" aria-label="More in unit trust">+</button></div>
+          <div class="arow"><span class="dot" style="background:var(--st)"></span><span class="aname"><b>Stock market</b><span class="risk r-high">High risk</span><small id="ast"></small></span><span class="pct" id="pst" style="width:142px;text-align:right"></span></div>
+        </div>
+        <div class="chips" id="pre" style="margin-top:12px"></div>
+      </div>
+      <div class="box">
+        <div><label class="lbl" for="bank" style="margin-bottom:6px">FD with which bank?</label><select id="bank"></select><div class="note" id="fdn"></div></div>
+        <div><label class="lbl" for="fund" style="margin-bottom:6px">Which unit trust?</label><select id="fund"></select><div class="note" id="utn"></div></div>
+        <div><div class="lbl" style="margin-bottom:6px"><span>Inflation to allow for</span></div><div class="chips" id="inf"></div><div class="note" id="infn"></div></div>
+      </div>
+    </section>
+
+    <section class="res" aria-live="polite" aria-label="Results">
+      <div class="mix">
+        <div>
+          <div class="kick" id="mk">Your mix</div>
+          <div class="big" id="mend">–</div>
+          <div class="gain" id="mgain"></div>
+          <div class="real"><small id="rl">After inflation</small>Worth <b id="rend"></b> in today's money<br>Real gain <b id="rgain"></b></div>
+        </div>
+        <div class="parts">
+          <div><span><i class="dot" style="background:#5b93f0"></i>Fixed deposit</span><b id="pf"></b></div>
+          <div><span><i class="dot" style="background:#a28cf5"></i>Unit trust</span><b id="pu"></b></div>
+          <div><span><i class="dot" style="background:var(--st)"></i>Stock market</span><b id="ps"></b></div>
+          <span class="rng" id="mrng"></span>
+        </div>
+      </div>
+      <div class="alls" id="alls"></div>
+      <div class="card chart">
+        <div class="chead"><h2 style="font-size:20px">How your mix grows</h2><div class="legend"><span><i class="dot" style="background:var(--fd)"></i>FD</span><span><i class="dot" style="background:var(--ut)"></i>Unit trust</span><span><i class="dot" style="background:var(--st)"></i>Stocks</span></div></div>
+        <div class="bars" id="bars" role="img"></div>
+        <div class="xl" id="xl"></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="blk" id="fd" aria-labelledby="fd-h">
+    <div class="shead"><div><h2 id="fd-h">Fixed deposit rates today</h2><p id="fdsub"></p></div></div>
+    <div class="termrow">
+      <div><div class="glabel">Standard terms</div><div class="chips" id="terms"></div></div>
+      <div class="special"><div class="glabel">Special deposit schemes</div><div class="chips" id="specs"></div></div>
+    </div>
+    <p class="small" id="fdnote" style="margin-top:14px"></p>
+    <div class="card tbl"><table><thead><tr><th scope="col" style="width:6%">#</th><th scope="col" style="width:34%">Bank</th><th scope="col" class="num" style="width:14%">Rate p.a.</th><th scope="col" class="num" style="width:18%">You earn</th><th scope="col" class="num" style="width:14%">Min. deposit</th><th scope="col" class="num" style="width:14%">Rates</th></tr></thead><tbody id="fdrows"></tbody></table></div>
+    <p class="small">Published rates for individuals, interest paid at maturity, before withholding tax. Rates change often, so confirm with the bank before you deposit.</p>
+  </section>
+
+  <section class="blk" id="ut" aria-labelledby="ut-h">
+    <div class="shead"><div><h2 id="ut-h">Unit trusts in Sri Lanka</h2><p>A fund manager pools your money with other people's and invests it for you. You can usually withdraw within a few days. Returns aren't fixed, and unit trusts aren't covered by deposit insurance.</p></div><div class="chips" id="uttypes"></div></div>
+    <div class="types" id="typecards"></div>
+    <div class="card tbl" style="margin-top:16px"><table><thead><tr><th scope="col" style="width:34%">Fund</th><th scope="col" style="width:16%">Type</th><th scope="col" class="num" style="width:14%">2025 return</th><th scope="col" class="num" style="width:16%">5-year average</th><th scope="col" style="width:20%">Risk</th></tr></thead><tbody id="utrows"></tbody></table></div>
+    <p class="small" id="utnote"></p>
+  </section>
+
+  <details>
+    <summary>How these numbers are worked out</summary>
+    <ul class="how" id="how"></ul>
+  </details>
+  <p class="small" style="margin-top:18px">This is a guide to compare options, not financial advice. Past returns don't guarantee future ones.</p>
+</main>
+<footer class="f"><div class="wrap"><a href="/">Card offers</a><a href="/invest/">Invest money</a><a href="/ending-soon/">Offers ending soon</a><span id="upd"></span></div></footer>
+
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const send=(n,p)=>{try{window.gtag&&gtag('event',n,p||{})}catch(e){}};
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>"Rs "+Math.round(n).toLocaleString("en-US");
+const short=n=>{const a=Math.abs(n);return a>=1e6?"Rs "+(n/1e6).toFixed(a>=1e7?1:2)+"M":a>=1e4?"Rs "+Math.round(n/1e3)+"k":fmt(n)};
+const sg=n=>(n>=0?"+":"−")+short(Math.abs(n));
+const fd8=s=>{const d=new Date(s+"T00:00:00");return isNaN(d)?s:d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})};
+const pc=x=>(x*100).toFixed(1)+"%";
+const HM=[3,6,9].concat(Array.from({length:15},(_,i)=>(i+1)*12));
+const hl=m=>m<12?m+" months":(m/12)+(m===12?" year":" years");
+const UT={mm:["Money market","Low","r-low","Short-term deposits and Treasury bills. Steady, close to FD rates, easy to withdraw."],inc:["Income","Low–medium","r-lm","Bonds and corporate debt. Usually a little above FDs over time, with small ups and downs."],gilt:["Gilt-edged","Low–medium","r-lm","Government securities only. Moves with interest rates."],bal:["Balanced","Medium","r-med","A mix of bonds and shares. Moves with the market, but less than shares alone."],eq:["Equity","High","r-high","Mostly CSE shares. Highest long-run growth, can fall sharply in bad years."]};
+const S={amt:1000000,h:7,fd:40,ut:30,bank:"best",fund:0,inf:"latest",term:"12",utType:"all"};
+let D=null,ST=null;
+
+function stockStats(){
+  const c=D.stocks.closes,ys=Object.keys(c).map(Number).sort((a,b)=>a-b),out={};
+  for(let n=1;n<=15;n++){const w=[];for(let i=0;i+n<ys.length;i++)w.push(Math.pow(c[ys[i+n]]/c[ys[i]],1/n)-1);w.sort((a,b)=>a-b);
+    const mid=w.length%2?w[(w.length-1)/2]:(w[w.length/2-1]+w[w.length/2])/2;out[n]={med:mid,lo:w[0],hi:w[w.length-1],count:w.length}}
+  out.first=ys[0];out.last=ys[ys.length-1];return out;
+}
+function fundExp(f){return (f.type==="bal"||f.type==="eq")?f.cagr5/100:f.r[f.r.length-1]/100}
+function fundRange(f,yrs){const n=Math.max(1,Math.min(Math.round(yrs),f.r.length)),w=[];
+  for(let i=0;i+n<=f.r.length;i++){let g=1;for(let j=i;j<i+n;j++)g*=1+f.r[j]/100;w.push(Math.pow(g,1/n)-1)}
+  return [Math.min(...w),Math.max(...w)];}
+function fdRate(b,t){return b.rates[t]==null?null:b.rates[t]/100}
+function fdGrow(b,x,m){
+  if(m===3)return x*(1+fdRate(b,"3")/4);
+  if(m===6)return x*(1+fdRate(b,"6")/2);
+  if(m===9)return x*(1+fdRate(b,"6")/2)*(1+fdRate(b,"3")/4);
+  return x*Math.pow(1+fdRate(b,"12"),m/12);}
+function bestBank(m){const ok=D.fd.banks.filter(b=>b.rates["3"]!=null&&b.rates["6"]!=null&&b.rates["12"]!=null);return ok.reduce((a,b)=>fdGrow(b,1,m)>fdGrow(a,1,m)?b:a)}
+function stockGrow(x,m,k){const n=Math.max(1,Math.round(m/12)),s=ST[Math.min(n,15)];const r=s[k];return x*Math.pow(1+r,m/12)}
+
+function setup(){
+  ST=stockStats();
+  $("hq").innerHTML=[[0,"3 mo"],[1,"6 mo"],[2,"9 mo"],[3,"1 yr"],[7,"5 yrs"],[12,"10 yrs"]].map(q=>`<button class="chip sm" data-h="${q[0]}">${q[1]}</button>`).join("");
+  $("pre").innerHTML=[[100,0,"All FD"],[60,40,"Safe"],[40,30,"Balanced"],[10,30,"Growth"]].map(p=>`<button class="chip sm" data-fd="${p[0]}" data-ut="${p[1]}">${p[2]}</button>`).join("");
+  $("bank").innerHTML=`<option value="best">Best rate for your time</option>`+D.fd.banks.filter(b=>b.rates["12"]!=null).map((b,i)=>`<option value="${D.fd.banks.indexOf(b)}">${esc(b.name)}</option>`).join("");
+  const groups={};D.funds.list.forEach((f,i)=>{(groups[f.type]=groups[f.type]||[]).push(`<option value="${i}">${esc(f.mgr+" "+f.name)}</option>`)});
+  $("fund").innerHTML=Object.keys(UT).filter(k=>groups[k]).map(k=>`<optgroup label="${UT[k][0]}">${groups[k].join("")}</optgroup>`).join("");
+  $("inf").innerHTML=`<button class="chip sm" data-inf="latest">Latest ${D.inflation.latest.toFixed(1)}%</button><button class="chip sm" data-inf="target">Central Bank target ${D.inflation.target.toFixed(0)}%</button>`;
+  $("terms").innerHTML=D.fd.terms.map(t=>`<button class="chip" data-term="${t}">${t<12?t+" months":t===12?"12 months":(t/12)+" years"}</button>`).join("");
+  const days=[...new Set(D.fd.specials.map(s=>s.days))].sort((a,b)=>a-b);
+  $("specs").innerHTML=days.map(d=>`<button class="chip" data-term="d${d}">${d} days</button>`).join("");
+  $("uttypes").innerHTML=[["all","All funds"]].concat(Object.keys(UT).map(k=>[k,UT[k][0]])).map(t=>`<button class="chip sm" data-utt="${t[0]}">${t[1]}</button>`).join("");
+  $("typecards").innerHTML=Object.keys(UT).map(k=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>${UT[k][0]}</b><span class="risk ${UT[k][2]}">${UT[k][1]} risk</span></div><p>${UT[k][3]}</p></div>`).join("");
+  const s1=ST[1],s10=ST[10];
+  $("how").innerHTML=[
+    `<li><b>Fixed deposits</b> use each bank's published rate for the term that matches your time: 3 or 6 months, 9 months as a 6-month then a 3-month deposit, and a year or more as a 12-month deposit renewed each year at today's rate. Rates as of ${fd8(D.fd.asOf)}.</li>`,
+    `<li><b>Unit trusts</b>: for money market, income and gilt funds we use the fund's 2025 return, because these track current interest rates. For balanced and equity funds we use the 5-year average, because single years swing widely. Range uses the fund's own best and worst periods since 2021. Figures from the Unit Trust Association of Sri Lanka.</li>`,
+    `<li><b>Stock market</b> uses the ${esc(D.stocks.index)} from ${ST.first} to ${ST.last}. For your time period we take every past period of the same length (for example every 10-year stretch) and show the middle one as typical, with the worst and best as the range. Typical single year: ${pc(s1.med)}; typical 10 years: ${pc(s10.med)} a year. ${esc(D.stocks.note)}</li>`,
+    `<li><b>Inflation</b>: latest is ${D.inflation.latest}% (${esc(D.inflation.measure)}, ${esc(D.inflation.month)}). The Central Bank's target is ${D.inflation.target}%. Real gain is what your money is worth in today's prices.</li>`,
+    `<li>Sources: <a href="${esc(D.fd.sources[0])}" rel="noopener" target="_blank">FD rate comparison</a>, bank rate pages linked in the table, <a href="${esc(D.funds.source)}" rel="noopener" target="_blank">UTASL fund performance</a>, <a href="${esc(D.stocks.sources[0])}" rel="noopener" target="_blank">ASPI history</a>, <a href="${esc(D.inflation.source)}" rel="noopener" target="_blank">CBSL inflation</a>.</li>`
+  ].join("");
+  $("upd").textContent="Rates checked "+fd8(D.updated);
+  $("utnote").textContent=`Returns are after fees, as reported to the Unit Trust Association of Sri Lanka (${D.funds.asOf}). Check each fund's fact sheet for fees and minimum investment.`;
+}
+
+function render(){
+  const amt=S.amt,m=HM[S.h],yrs=m/12;
+  $("hz").value=S.h;$("hzl").textContent=hl(m);
+  document.querySelectorAll("#hq .chip").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.h===S.h));
+  const fdP=S.fd,utP=S.ut,stP=100-S.fd-S.ut;
+  $("bfd").style.width=fdP+"%";$("but").style.width=utP+"%";
+  $("pfd").textContent=fdP+"%";$("put").textContent=utP+"%";$("pst").textContent=stP+"%";
+  $("fdm").disabled=fdP<=0;$("fdp").disabled=fdP>=100;$("utm").disabled=utP<=0;$("utp").disabled=fdP+utP>=100;
+  document.querySelectorAll("#pre .chip").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.fd===fdP&&+b.dataset.ut===utP));
+  const fa=amt*fdP/100,ua=amt*utP/100,sa=amt*stP/100;
+  $("afd").textContent=short(fa);$("aut").textContent=short(ua);$("ast").textContent=short(sa)+" · gets the rest";
+  const bank=S.bank==="best"?bestBank(m):D.fd.banks[+S.bank];
+  const termTxt=m===3?"3 months":m===6?"6 months":m===9?"6 + 3 months":"12 months, renewed each year";
+  const rUsed=m===3?bank.rates["3"]:m===6?bank.rates["6"]:m===9?null:bank.rates["12"];
+  $("fdn").textContent=bank.name+(rUsed!=null?" · "+rUsed.toFixed(2)+"%":" · "+bank.rates["6"].toFixed(2)+"% then "+bank.rates["3"].toFixed(2)+"%")+" for "+termTxt;
+  const f=D.funds.list[S.fund],ue=fundExp(f),ur=fundRange(f,yrs);
+  $("fund").value=S.fund;
+  $("utn").textContent=UT[f.type][0]+" fund · "+((f.type==="bal"||f.type==="eq")?"5-year average "+f.cagr5.toFixed(1)+"%":"2025 return "+f.r[f.r.length-1].toFixed(1)+"%");
+  const inf=(S.inf==="latest"?D.inflation.latest:D.inflation.target)/100;
+  document.querySelectorAll("#inf .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.inf===S.inf));
+  $("infn").textContent=S.inf==="latest"?"CCPI, "+D.inflation.month+". If it stays this high, it eats into every option.":"What the Central Bank aims for over time.";
+  const defl=Math.pow(1+inf,yrs);
+  const gF=fdGrow(bank,fa,m),gU=ua*Math.pow(1+ue,yrs),gS=stockGrow(sa,m,"med"),mix=gF+gU+gS;
+  const lo=gF+ua*Math.pow(1+ur[0],yrs)+stockGrow(sa,m,"lo"),hi=gF+ua*Math.pow(1+ur[1],yrs)+stockGrow(sa,m,"hi");
+  $("mk").textContent="Your mix · after "+hl(m);$("mend").textContent=short(mix);$("mgain").textContent=sg(mix-amt)+" expected";
+  $("rl").textContent="After "+(inf*100).toFixed(1)+"% inflation a year";
+  $("rend").textContent=short(mix/defl);const rg=mix/defl-amt;$("rgain").textContent=sg(rg);$("rgain").style.color=rg>=0?"#8fe0b0":"#ffb4a6";
+  $("pf").textContent=short(gF);$("pu").textContent=short(gU);$("ps").textContent=short(gS);
+  $("mrng").innerHTML=`Based on past periods, this mix could end between <b>${short(lo)}</b> and <b>${short(hi)}</b>.`;
+  const sAll=stockGrow(amt,m,"med"),fAll=fdGrow(bank,amt,m),uAll=amt*Math.pow(1+ue,yrs);
+  const A=[["FD","var(--fd)",fAll,"Fixed rate · "+bank.name,"Low","r-low"],["unit trust","var(--ut)",uAll,f.mgr+" "+f.name,"Medium","r-med"],["stocks","var(--st)",sAll,"Typical past "+hl(m)+": "+pc(ST[Math.min(Math.max(1,Math.round(yrs)),15)].med)+" a year","High","r-high"]];
+  $("alls").innerHTML=A.map(a=>{const r=a[2]/defl-amt;return `<div class="card"><div class="t"><i class="dot" style="background:${a[1]}"></i>All in ${a[0]}<span class="risk ${a[5]}" style="margin-left:auto">${a[4]} risk</span></div><div class="v">${short(a[2])}</div><div class="s">${esc(a[3])}</div><div class="rg">Real gain <b class="${r>=0?"pos":"neg"}">${sg(r)}</b></div></div>`}).join("");
+  const steps=m<=12?[3,6,9,12].filter(x=>x<=m):Array.from({length:m/12},(_,i)=>(i+1)*12);
+  const max=Math.max(mix,1);
+  const B=steps.map(x=>{const f1=fdGrow(bank,fa,x),u1=ua*Math.pow(1+ue,x/12),s1=stockGrow(sa,x,"med");return {x,f1,u1,s1,t:f1+u1+s1}});
+  $("bars").innerHTML=B.map(b=>`<div class="col"><i style="height:${(b.s1/max*88).toFixed(1)}%;background:var(--st)"></i><i style="height:${(b.u1/max*88).toFixed(1)}%;background:var(--ut)"></i><i style="height:${(b.f1/max*88).toFixed(1)}%;background:var(--fd)"></i></div>`).join("");
+  $("bars").setAttribute("aria-label","Your mix after "+hl(m)+": "+short(mix));
+  $("xl").innerHTML=B.map(b=>`<div><b>${short(b.t)}</b>${b.x<12?b.x+" mo":"Y"+b.x/12}</div>`).join("");
+  renderFd();renderUt();
+}
+
+function renderFd(){
+  const amt=S.amt;let rows,label;
+  document.querySelectorAll("#terms .chip,#specs .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.term===S.term));
+  if(S.term[0]==="d"){const d=+S.term.slice(1);label=d+" days";
+    rows=D.fd.specials.filter(s=>s.days===d).map(s=>({name:s.bank,short:s.short,sub:s.name,rate:s.rate,earn:amt*s.rate/100*d/365,min:s.min,url:s.url}));
+    $("fdnote").textContent=rows.length+" special "+d+"-day deposit"+(rows.length>1?"s":"")+" found. Special schemes come and go, so check with the bank.";
+  }else{const t=+S.term;label=t+" months";
+    rows=D.fd.banks.filter(b=>b.rates[S.term]!=null).map(b=>({name:b.name,short:b.short,sub:b.type==="State"?"State bank":"",rate:b.rates[S.term],earn:amt*b.rates[S.term]/100*t/12,min:b.min,url:b.url}));
+    $("fdnote").textContent=rows.length+" banks, sorted by rate.";}
+  rows.sort((a,b)=>b.rate-a.rate);
+  const top=rows.length?rows[0].rate:0;
+  $("fdsub").textContent=`${D.fd.banks.length} banks · rates as of ${fd8(D.fd.asOf)} · earnings on ${fmt(amt)} for ${label}`;
+  $("fdrows").innerHTML=rows.map((r,i)=>`<tr class="${r.rate===top?"top":""}"><td style="color:var(--muted);font-family:var(--mono)">${i+1}</td><th scope="row"><div class="bk"><i>${esc(r.short)}</i><span>${esc(r.name)}${r.sub?`<small>${esc(r.sub)}</small>`:""}</span>${r.rate===top?'<span class="best">Best rate</span>':""}</div></th><td class="rate">${r.rate.toFixed(2)}%</td><td class="num" style="font-weight:600">${fmt(r.earn)}</td><td class="num" style="color:var(--muted)">${esc(r.min||"Ask bank")}</td><td class="num"><a href="${esc(r.url)}" target="_blank" rel="noopener" data-fdlink="${esc(r.name)}">Bank site ↗</a></td></tr>`).join("");
+}
+function renderUt(){
+  document.querySelectorAll("#uttypes .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.utt===S.utType));
+  const L=D.funds.list.map((f,i)=>({f,i})).filter(x=>S.utType==="all"||x.f.type===S.utType).sort((a,b)=>b.f.cagr5-a.f.cagr5);
+  $("utrows").innerHTML=L.map(({f,i})=>`<tr${i===S.fund?' class="top"':""}><th scope="row" style="font-weight:600">${esc(f.name)}<small style="display:block;font-size:12px;font-weight:500;color:var(--muted)">${esc(f.mgr)}</small></th><td style="color:var(--muted)">${UT[f.type][0]}</td><td class="utr">${f.r[f.r.length-1].toFixed(1)}%</td><td class="utr">${f.cagr5.toFixed(1)}%</td><td><span class="risk ${UT[f.type][2]}" style="margin:0">${UT[f.type][1]}</span></td></tr>`).join("");
+}
+
+let tmr=null;const track=()=>{clearTimeout(tmr);tmr=setTimeout(()=>send("invest_calc",{amount:S.amt,months:HM[S.h],fd:S.fd,ut:S.ut,st:100-S.fd-S.ut}),1500)};
+function bind(){
+  $("amt").addEventListener("input",e=>{const v=parseInt(e.target.value.replace(/[^0-9]/g,""),10)||0;S.amt=Math.min(v,1e11);const p=e.target.selectionStart,l=e.target.value.length;e.target.value=S.amt?S.amt.toLocaleString("en-US"):"";const d=e.target.value.length-l;try{e.target.setSelectionRange(p+d,p+d)}catch(_){ }render();track()});
+  $("hz").addEventListener("input",e=>{S.h=+e.target.value;render();track()});
+  document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+    if(d.h!=null){S.h=+d.h;render();track()}
+    else if(d.fd!=null){S.fd=+d.fd;S.ut=+d.ut;render();track()}
+    else if(d.inf){S.inf=d.inf;render()}
+    else if(d.term){S.term=d.term;renderFd();send("fd_term",{term:d.term})}
+    else if(d.utt){S.utType=d.utt;renderUt()}
+    else if(b.id==="fdm"){S.fd=Math.max(0,S.fd-10);render();track()}
+    else if(b.id==="fdp"){S.fd=Math.min(100,S.fd+10);if(S.fd+S.ut>100)S.ut=100-S.fd;render();track()}
+    else if(b.id==="utm"){S.ut=Math.max(0,S.ut-10);render();track()}
+    else if(b.id==="utp"){S.ut=Math.min(100-S.fd,S.ut+10);render();track()}});
+  $("bank").addEventListener("change",e=>{S.bank=e.target.value;render();send("fd_bank",{bank:e.target.value==="best"?"best":D.fd.banks[+e.target.value].name})});
+  $("fund").addEventListener("change",e=>{S.fund=+e.target.value;render();send("fund_select",{fund:D.funds.list[S.fund].mgr+" "+D.funds.list[S.fund].name})});
+  document.addEventListener("click",e=>{const a=e.target.closest("a[data-fdlink]");if(a)send("fd_bank_click",{bank:a.dataset.fdlink})});
+}
+fetch("/invest.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{D=d;setup();bind();render()}).catch(err=>{$("app").insertAdjacentHTML("afterbegin",'<p class="err">Rates could not load right now. Please refresh the page.</p>')});
+})();
+</script>
+</body>
+</html>

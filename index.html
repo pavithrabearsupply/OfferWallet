@@ -60,6 +60,7 @@ button{font-family:inherit}
 .hero{background:radial-gradient(120% 140% at 100% 0%,var(--brand2) 0%,var(--brand) 55%);color:var(--brand-ink);
   margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 26px);padding-bottom:84px;position:relative;overflow:hidden}
 .hero .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
+.topnav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.tabs2{display:flex;gap:4px;background:rgba(255,255,255,.08);padding:4px;border-radius:999px}.tabs2 a{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:var(--hero-muted);text-decoration:none;padding:10px 18px;border-radius:999px;min-height:44px}.tabs2 a:hover{color:#fff}.tabs2 a[aria-current]{background:#fff;color:var(--brand)}.tabs2 svg{width:16px;height:16px}@media (max-width:560px){.tabs2{width:100%}.tabs2 a{flex:1;justify-content:center;padding:10px 8px}}
 .logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:-.01em}
 .logo svg{width:30px;height:30px}
 .logo b{color:var(--saffron)}
@@ -181,7 +182,8 @@ th.mine,td.mine{box-shadow:inset 0 3px 0 var(--saffron)}
 <header class="hero">
   <div class="in">
     <div>
-      <div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="8" width="26" height="19" rx="4" fill="#f2a33a"/><rect x="6" y="4" width="18" height="8" rx="2" fill="#fff" opacity=".85" transform="rotate(-8 15 8)"/><rect x="18" y="14" width="11" height="7" rx="3" fill="#0e4a57"/><circle cx="22" cy="17.5" r="1.6" fill="#f2a33a"/></svg>Offer<b>Wallet</b></div>
+      <nav class="topnav" aria-label="Main"><div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="8" width="26" height="19" rx="4" fill="#f2a33a"/><rect x="6" y="4" width="18" height="8" rx="2" fill="#fff" opacity=".85" transform="rotate(-8 15 8)"/><rect x="18" y="14" width="11" height="7" rx="3" fill="#0e4a57"/><circle cx="22" cy="17.5" r="1.6" fill="#f2a33a"/></svg>Offer<b>Wallet</b></div>
+      <div class="tabs2"><a href="/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7M12 7H8a2.5 2.5 0 1 1 0-5c3 0 4 5 4 5zM12 7h4a2.5 2.5 0 1 0 0-5c-3 0-4 5-4 5z"/></svg>Save money</a><a href="/invest/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Invest money</a></div></nav>
       <h1>Every card offer in Sri Lanka, <em>in one wallet.</em></h1>
       <p>Add the cards you carry and see every deal they unlock across the island's major banks. Then check which card wins at the places you shop.</p>
       <div class="stats" id="stats"></div>
@@ -239,6 +241,7 @@ th.mine,td.mine{box-shadow:inset 0 3px 0 var(--saffron)}
     <div>
       <h3>Browse offers</h3>
       <ul><li><a href="/banks/boc/">Bank of Ceylon card offers</a></li><li><a href="/banks/combank/">Commercial Bank card offers</a></li><li><a href="/banks/sampath/">Sampath Bank card offers</a></li><li><a href="/banks/hnb/">HNB card offers</a></li><li><a href="/banks/seylan/">Seylan Bank card offers</a></li><li><a href="/banks/ntb/">Nations Trust Bank card offers</a></li><li><a href="/banks/dfcc/">DFCC Bank card offers</a></li><li><a href="/banks/ndb/">NDB Bank card offers</a></li><li><a href="/banks/peoples/">People's Bank card offers</a></li></ul>
+      <h3 style="margin-top:18px">Invest money</h3><ul><li><a href="/invest/">FD rates, unit trusts and investment calculator</a></li></ul>
       <ul><li><a href="/categories/dining/">Dining offers</a></li><li><a href="/categories/hotels/">Hotels & travel offers</a></li><li><a href="/categories/supermarkets/">Supermarkets offers</a></li><li><a href="/categories/fashion/">Fashion offers</a></li><li><a href="/categories/online/">Online shopping offers</a></li><li><a href="/categories/home-electronics/">Home & electronics offers</a></li><li><a href="/categories/health-wellness/">Health & wellness offers</a></li><li><a href="/categories/jewellery/">Jewellery offers</a></li><li><a href="/categories/automobile/">Automobile offers</a></li><li><a href="/categories/instalment-plans/">0% instalment plans offers</a></li><li><a href="/amex-offers/">American Express offers</a></li><li><a href="/ending-soon/">Ending this week</a></li></ul>
     </div>
   </footer>

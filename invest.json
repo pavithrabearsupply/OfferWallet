@@ -1,0 +1,619 @@
+{
+ "updated": "2026-12-20",
+ "fd": {
+  "asOf": "2026-12-13",
+  "note": "Published rates for individuals, interest paid at maturity. Confirm with the bank before you deposit.",
+  "terms": [
+   3,
+   6,
+   12,
+   24
+  ],
+  "banks": [
+   {
+    "name": "Commercial Bank",
+    "short": "CB",
+    "type": "Private",
+    "min": "Rs 25,000",
+    "rates": {
+     "3": 9.0,
+     "6": 9.75,
+     "12": 10.0,
+     "24": 11.0
+    },
+    "url": "https://www.combank.lk/"
+   },
+   {
+    "name": "HNB",
+    "short": "HNB",
+    "type": "Private",
+    "min": null,
+    "rates": {
+     "3": 9.0,
+     "6": 9.75,
+     "12": 10.0,
+     "24": 12.0
+    },
+    "url": "https://www.hnb.lk/"
+   },
+   {
+    "name": "Sampath Bank",
+    "short": "SB",
+    "type": "Private",
+    "min": null,
+    "rates": {
+     "3": 9.0,
+     "6": 9.75,
+     "12": 10.0,
+     "24": 11.25
+    },
+    "url": "https://www.sampath.lk/"
+   },
+   {
+    "name": "Seylan Bank",
+    "short": "SY",
+    "type": "Private",
+    "min": "Rs 10,000",
+    "rates": {
+     "3": 9.0,
+     "6": 9.75,
+     "12": 10.0,
+     "24": 11.0
+    },
+    "url": "https://www.seylan.lk/"
+   },
+   {
+    "name": "Nations Trust",
+    "short": "NT",
+    "type": "Private",
+    "min": "Rs 25,000",
+    "rates": {
+     "3": 9.0,
+     "6": 9.75,
+     "12": 10.0,
+     "24": 11.0
+    },
+    "url": "https://www.nationstrust.com/"
+   },
+   {
+    "name": "DFCC Bank",
+    "short": "DF",
+    "type": "Private",
+    "min": null,
+    "rates": {
+     "3": 9.5,
+     "6": 9.75,
+     "12": 10.0,
+     "24": 11.0
+    },
+    "url": "https://www.dfcc.lk/interest-rates/fd-rates/"
+   },
+   {
+    "name": "NDB Bank",
+    "short": "NDB",
+    "type": "Private",
+    "min": null,
+    "rates": {
+     "3": 9.5,
+     "6": 9.75,
+     "12": 10.0,
+     "24": 11.0
+    },
+    "url": "https://www.ndbbank.com/"
+   },
+   {
+    "name": "SDB Bank",
+    "short": "SDB",
+    "type": "Private",
+    "min": "Rs 10,000",
+    "rates": {
+     "3": 9.25,
+     "6": 9.5,
+     "12": 11.0,
+     "24": 11.0
+    },
+    "url": "https://sdb.lk/rates",
+    "asOf": "2026-12-14"
+   },
+   {
+    "name": "Pan Asia Bank",
+    "short": "PAB",
+    "type": "Private",
+    "min": "Rs 10,000",
+    "rates": {
+     "3": 7.75,
+     "6": 8.0,
+     "12": 8.5,
+     "24": 9.25
+    },
+    "url": "https://www.pabcbank.com/"
+   },
+   {
+    "name": "RDB",
+    "short": "RDB",
+    "type": "State",
+    "min": null,
+    "rates": {
+     "3": 9.0,
+     "6": 9.5,
+     "12": 10.0,
+     "24": 10.75
+    },
+    "url": "https://www.rdb.lk/"
+   },
+   {
+    "name": "People's Bank",
+    "short": "PB",
+    "type": "State",
+    "min": "Rs 5,000",
+    "rates": {
+     "3": 7.5,
+     "6": 7.75,
+     "12": 8.75,
+     "24": 9.5
+    },
+    "url": "https://www.peoplesbank.lk/interest-rates/"
+   },
+   {
+    "name": "Bank of Ceylon",
+    "short": "BOC",
+    "type": "State",
+    "min": "Rs 10,000",
+    "rates": {
+     "3": 7.5,
+     "6": 7.75,
+     "12": 8.0,
+     "24": 9.0
+    },
+    "url": "https://www.boc.lk/"
+   },
+   {
+    "name": "NSB",
+    "short": "NSB",
+    "type": "State",
+    "min": "Rs 1,000",
+    "rates": {
+     "3": 7.5,
+     "6": 7.75,
+     "12": 8.0,
+     "24": 9.0
+    },
+    "url": "https://www.nsb.lk/?p=941",
+    "asOf": "2026-12-03"
+   }
+  ],
+  "specials": [
+   {
+    "bank": "SDB Bank",
+    "short": "SDB",
+    "days": 100,
+    "rate": 11.0,
+    "min": "Rs 100,000",
+    "name": "Special FD",
+    "url": "https://sdb.lk/rates",
+    "asOf": "2026-10-28"
+   },
+   {
+    "bank": "SDB Bank",
+    "short": "SDB",
+    "days": 200,
+    "rate": 11.5,
+    "min": "Rs 100,000",
+    "name": "Special FD",
+    "url": "https://sdb.lk/rates",
+    "asOf": "2026-10-28"
+   },
+   {
+    "bank": "Bank of Ceylon",
+    "short": "BOC",
+    "days": 100,
+    "rate": 8.25,
+    "min": "Rs 500,000",
+    "name": "100 Days Investment",
+    "url": "https://www.boc.lk/personal-banking/term-deposits/fixed-deposits/100-150-200-300-400-600-days-investments",
+    "asOf": "2026-12-20"
+   },
+   {
+    "bank": "Bank of Ceylon",
+    "short": "BOC",
+    "days": 200,
+    "rate": 9.25,
+    "min": "Rs 500,000",
+    "name": "200 Days Investment",
+    "url": "https://www.boc.lk/personal-banking/term-deposits/fixed-deposits/100-150-200-300-400-600-days-investments",
+    "asOf": "2026-12-20"
+   },
+   {
+    "bank": "Bank of Ceylon",
+    "short": "BOC",
+    "days": 300,
+    "rate": 9.75,
+    "min": "Rs 500,000",
+    "name": "300 Days Investment",
+    "url": "https://www.boc.lk/personal-banking/term-deposits/fixed-deposits/100-150-200-300-400-600-days-investments",
+    "asOf": "2026-12-20"
+   },
+   {
+    "bank": "Bank of Ceylon",
+    "short": "BOC",
+    "days": 400,
+    "rate": 10.5,
+    "min": "Rs 500,000",
+    "name": "400 Days Investment",
+    "url": "https://www.boc.lk/personal-banking/term-deposits/fixed-deposits/100-150-200-300-400-600-days-investments",
+    "asOf": "2026-12-20"
+   },
+   {
+    "bank": "SDB Bank",
+    "short": "SDB",
+    "days": 120,
+    "rate": 11.0,
+    "min": "Rs 500,000",
+    "name": "Power FD",
+    "url": "https://sdb.lk/rates",
+    "asOf": "2026-10-28"
+   },
+   {
+    "bank": "SDB Bank",
+    "short": "SDB",
+    "days": 330,
+    "rate": 11.0,
+    "min": "Rs 500,000",
+    "name": "Power FD",
+    "url": "https://sdb.lk/rates",
+    "asOf": "2026-10-28"
+   },
+   {
+    "bank": "SDB Bank",
+    "short": "SDB",
+    "days": 390,
+    "rate": 11.25,
+    "min": "Rs 500,000",
+    "name": "Power FD",
+    "url": "https://sdb.lk/rates",
+    "asOf": "2026-10-28"
+   }
+  ],
+  "sources": [
+   "https://www.fdrateslk.com/compare",
+   "https://sdb.lk/rates",
+   "https://www.nsb.lk/?p=941"
+  ]
+ },
+ "stocks": {
+  "index": "CSE All Share Price Index (ASPI)",
+  "note": "Price index, so dividends (about 2.6% a year at end-2025) are not included.",
+  "closes": {
+   "1993": 974.24,
+   "1994": 986.73,
+   "1995": 663.73,
+   "1996": 602.97,
+   "1997": 702.2,
+   "1998": 597.3,
+   "1999": 572.5,
+   "2000": 447.58,
+   "2001": 621.04,
+   "2002": 815.11,
+   "2003": 1062.11,
+   "2004": 1506.89,
+   "2005": 1922.21,
+   "2006": 2722.36,
+   "2007": 2540.99,
+   "2008": 1503.02,
+   "2009": 3385.55,
+   "2010": 6635.87,
+   "2011": 6074.42,
+   "2012": 5643.0,
+   "2013": 5912.78,
+   "2014": 7298.95,
+   "2015": 6894.5,
+   "2016": 6228.26,
+   "2017": 6369.26,
+   "2018": 6052.37,
+   "2019": 6129.21,
+   "2020": 6774.22,
+   "2021": 12226.01,
+   "2022": 8502.49,
+   "2023": 10654.16,
+   "2024": 15944.61,
+   "2025": 22624.31
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/All_Share_Price_Index",
+   "https://www.ft.lk/financial-services/CSE-ends-year-on-the-up-ASPI-gains-42-in-2025-and-generates-Rs-2-4-t-value/42-786362"
+  ]
+ },
+ "inflation": {
+  "latest": 9.4,
+  "month": "November 2026",
+  "measure": "CCPI, year on year",
+  "target": 5.0,
+  "source": "https://www.cbsl.gov.lk/en/measures-of-consumer-price-inflation"
+ },
+ "funds": {
+  "asOf": "Calendar years to December 2025",
+  "source": "https://www.utasl.lk/wp-content/uploads/fund-pdfs/Performance-2026-1.pdf",
+  "years": [
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "list": [
+   {
+    "name": "Money Market Fund",
+    "mgr": "First Capital",
+    "type": "mm",
+    "r": [
+     7.57,
+     14.08,
+     25.59,
+     12.26,
+     8.61
+    ],
+    "cagr5": 13.44
+   },
+   {
+    "name": "Money Market Fund",
+    "mgr": "JB Vantage",
+    "type": "mm",
+    "r": [
+     7.1,
+     17.41,
+     25.02,
+     12.02,
+     8.5
+    ],
+    "cagr5": 13.83
+   },
+   {
+    "name": "Money Market Fund",
+    "mgr": "Senfin",
+    "type": "mm",
+    "r": [
+     6.59,
+     18.06,
+     23.84,
+     11.89,
+     8.57
+    ],
+    "cagr5": 13.64
+   },
+   {
+    "name": "Money Market Fund",
+    "mgr": "Ceylon",
+    "type": "mm",
+    "r": [
+     8.06,
+     9.46,
+     20.69,
+     11.42,
+     8.92
+    ],
+    "cagr5": 11.6
+   },
+   {
+    "name": "Money Fund",
+    "mgr": "NDB Wealth",
+    "type": "mm",
+    "r": [
+     5.58,
+     17.79,
+     24.03,
+     10.87,
+     7.78
+    ],
+    "cagr5": 13.05
+   },
+   {
+    "name": "Money Market Fund",
+    "mgr": "CAL",
+    "type": "mm",
+    "r": [
+     1.25,
+     15.07,
+     18.12,
+     9.15,
+     7.76
+    ],
+    "cagr5": 10.21
+   },
+   {
+    "name": "Income Fund",
+    "mgr": "NDB Wealth",
+    "type": "inc",
+    "r": [
+     6.74,
+     8.21,
+     41.89,
+     19.92,
+     10.53
+    ],
+    "cagr5": 16.78
+   },
+   {
+    "name": "Income Fund",
+    "mgr": "Ceylon",
+    "type": "inc",
+    "r": [
+     2.75,
+     7.96,
+     18.38,
+     11.96,
+     10.07
+    ],
+    "cagr5": 10.1
+   },
+   {
+    "name": "Fixed Income Fund",
+    "mgr": "First Capital",
+    "type": "inc",
+    "r": [
+     6.74,
+     5.42,
+     61.65,
+     17.4,
+     9.37
+    ],
+    "cagr5": 18.41
+   },
+   {
+    "name": "Income Fund",
+    "mgr": "CAL",
+    "type": "inc",
+    "r": [
+     7.82,
+     16.41,
+     25.32,
+     12.32,
+     9.21
+    ],
+    "cagr5": 14.07
+   },
+   {
+    "name": "Gilt Edged Fund",
+    "mgr": "NDB Wealth",
+    "type": "gilt",
+    "r": [
+     4.38,
+     -2.93,
+     68.33,
+     19.96,
+     9.27
+    ],
+    "cagr5": 17.51
+   },
+   {
+    "name": "Gilt Edged Fund",
+    "mgr": "First Capital",
+    "type": "gilt",
+    "r": [
+     4.18,
+     18.6,
+     22.69,
+     9.62,
+     7.41
+    ],
+    "cagr5": 12.35
+   },
+   {
+    "name": "Gilt Fund",
+    "mgr": "CAL",
+    "type": "gilt",
+    "r": [
+     23.04,
+     12.85,
+     20.82,
+     8.64,
+     7.12
+    ],
+    "cagr5": 14.37
+   },
+   {
+    "name": "Balanced Fund",
+    "mgr": "CAL",
+    "type": "bal",
+    "r": [
+     -8.16,
+     14.05,
+     43.27,
+     51.41,
+     35.7
+    ],
+    "cagr5": 26.61
+   },
+   {
+    "name": "Equity Fund",
+    "mgr": "First Capital",
+    "type": "bal",
+    "r": [
+     37.65,
+     -5.1,
+     42.16,
+     41.37,
+     38.91
+    ],
+    "cagr5": 25.46
+   },
+   {
+    "name": "Growth & Income Fund",
+    "mgr": "NDB Wealth",
+    "type": "bal",
+    "r": [
+     19.02,
+     -19.49,
+     33.34,
+     42.22,
+     53.77
+    ],
+    "cagr5": 20.66
+   },
+   {
+    "name": "Quant Equity Fund",
+    "mgr": "CAL",
+    "type": "eq",
+    "r": [
+     43.04,
+     5.15,
+     36.57,
+     39.66,
+     40.6
+    ],
+    "cagr5": 26.39
+   },
+   {
+    "name": "Value Equity Fund",
+    "mgr": "JB Vantage",
+    "type": "eq",
+    "r": [
+     20.76,
+     0.66,
+     27.6,
+     61.08,
+     39.72
+    ],
+    "cagr5": 24.92
+   },
+   {
+    "name": "Growth Fund",
+    "mgr": "Senfin",
+    "type": "eq",
+    "r": [
+     28.3,
+     -6.03,
+     34.53,
+     41.24,
+     37.89
+    ],
+    "cagr5": 21.29
+   },
+   {
+    "name": "Growth Fund",
+    "mgr": "NDB Wealth",
+    "type": "eq",
+    "r": [
+     27.93,
+     -31.26,
+     37.47,
+     44.96,
+     45.91
+    ],
+    "cagr5": 17.33
+   },
+   {
+    "name": "Century Growth",
+    "mgr": "Ceybank",
+    "type": "eq",
+    "r": [
+     27.0,
+     -15.55,
+     18.95,
+     34.49,
+     32.05
+    ],
+    "cagr5": 16.19
+   }
+  ]
+ }
+}

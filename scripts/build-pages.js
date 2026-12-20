@@ -66,8 +66,8 @@ function page({url, title, desc, h1, intro, body, crumbs, faq, appLink, itemList
 ${appLink?`<a class="cta" href="${appLink}">Find offers for your exact card →</a>`:""}</div></header>
 <main class="in">${body}
 ${faq&&faq.length?`<section class="faq"><h2>Questions</h2>${faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</section>`:""}
-<section class="links"><h2>Card offers by bank</h2><div>${BANKLINKS}</div><h2>Card offers by category</h2><div>${CATLINKS}<a href="/amex-offers/">American Express offers</a><a href="/ending-soon/">Offers ending this week</a></div></section>
-</main><footer class="in"><p>OfferWallet collects public credit card offers from Sri Lankan banks every day. We're not affiliated with any bank. Offers, minimum bills and caps can change, so check the bank's terms before you pay.</p><p><a href="/">Open OfferWallet</a></p></footer>
+<section class="links"><h2>Card offers by bank</h2><div>${BANKLINKS}</div><h2>Card offers by category</h2><div>${CATLINKS}<a href="/amex-offers/">American Express offers</a><a href="/ending-soon/">Offers ending this week</a></div><h2>Invest money</h2><div><a href="/invest/">FD rates, unit trusts and investment calculator</a></div></section>
+</main><footer class="in"><p>OfferWallet collects public credit card offers from Sri Lankan banks every day. We're not affiliated with any bank. Offers, minimum bills and caps can change, so check the bank's terms before you pay.</p><p><a href="/">Open OfferWallet</a> · <a href="/invest/">Invest money: FD rates and calculator</a></p></footer>
 </body></html>`;
 }
 function write(rel, html){const f=path.join(ROOT,rel,"index.html");fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,html);urls.push(rel?`/${rel}/`:"/")}
@@ -135,7 +135,7 @@ for (const [c,[s,lab]] of Object.entries(CATS)) {
     body:`<ul class="grid">${list.map(o=>ticket(o,true)).join("")}</ul>`, crumbs:[["OfferWallet","/"],["Ending soon","/ending-soon/"]], appLink:"/#ending", itemList:list})); }
 
 // sitemap + robots
-const all=["/",...urls];
+const all=["/","/invest/",...urls];
 fs.writeFileSync(path.join(ROOT,"sitemap.xml"),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${all.map(u=>`<url><loc>${SITE}${u}</loc><lastmod>${ISO}</lastmod><changefreq>daily</changefreq></url>`).join("\n")}\n</urlset>\n`);
 fs.writeFileSync(path.join(ROOT,"robots.txt"),`User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log(`Built ${urls.length} pages from ${offers.length} live offers`);
