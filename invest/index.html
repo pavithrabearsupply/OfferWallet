@@ -258,13 +258,20 @@ function fundRange(f,yrs){const n=Math.max(1,Math.min(Math.round(yrs),f.r.length
   for(let i=0;i+n<=f.r.length;i++){let g=1;for(let j=i;j<i+n;j++)g*=1+f.r[j]/100;w.push(Math.pow(g,1/n)-1)}
   return [Math.min(...w),Math.max(...w)];}
 function fdRate(b,t){return b.rates[t]==null?null:b.rates[t]/100}
-function fdGrow(b,x,m){
-  if(m===3)return x*(1+fdRate(b,"3")/4);
-  if(m===6)return x*(1+fdRate(b,"6")/2);
-  if(m===9)return x*(1+fdRate(b,"6")/2)*(1+fdRate(b,"3")/4);
-  return x*Math.pow(1+fdRate(b,"12"),m/12);}
-function bestBank(m){const ok=D.fd.banks.filter(b=>b.rates["3"]!=null&&b.rates["6"]!=null&&b.rates["12"]!=null);return ok.reduce((a,b)=>fdGrow(b,1,m)>fdGrow(a,1,m)?b:a)}
-function fdGrowT(b,x,m,t){const g=fdGrow(b,1,m);if(m<12)return x*(1+(g-1)*(1-t));const r=fdRate(b,"12");return x*Math.pow(1+r*(1-t),m/12)}
+const FDT=[3,6,12,24,36,60];
+// Best way to cover m months with this bank's FD terms (interest at maturity, simple interest per deposit, renewed at today's rates)
+function fdPlan(b,m,t){const n=m/3,G=[1],P=[[]];
+  for(let k=1;k<=n;k++){let best=-1,bp=null;
+    for(const T of FDT){const r=fdRate(b,String(T)),u=T/3;if(r==null||u>k||G[k-u]<0)continue;
+      const g=G[k-u]*(1+r*(T/12)*(1-t));if(g>best){best=g;bp=P[k-u].concat(T)}}
+    G[k]=best;P[k]=bp||[]}
+  return {g:G[n],path:P[n]}}
+function fdGrowT(b,x,m,t){const p=fdPlan(b,m,t);return p.g>0?x*p.g:x}
+function fdGrow(b,x,m){return fdGrowT(b,x,m,0)}
+function termName(T){return T<12?T+"-month":(T/12)+"-year"}
+function planText(b,m,t){const p=fdPlan(b,m,t).path,c={};p.forEach(T=>c[T]=(c[T]||0)+1);
+  return Object.keys(c).map(Number).sort((a,b2)=>b2-a).map(T=>termName(T)+" FD at "+b.rates[T].toFixed(2)+"%"+(c[T]>1?" ×"+c[T]:"")).join(" + ")}
+function bestBank(m,t){const ok=D.fd.banks.filter(b=>fdPlan(b,m,t||0).g>0);return ok.reduce((a,b)=>fdPlan(b,m,t||0).g>fdPlan(a,m,t||0).g?b:a)}
 function utGrowT(f,x,r,m,t){const yrs=m/12;if(f.type==="bal"||f.type==="eq"){const e=x*Math.pow(1+r,yrs);return e>x?x+(e-x)*(1-D.tax.cgt/100):e}return x*Math.pow(1+r*(1-t),yrs)}
 function stockGrow(x,m,k){const n=Math.max(1,Math.round(m/12)),s=ST[Math.min(n,15)];const r=s[k];return x*Math.pow(1+r,m/12)}
 
@@ -272,20 +279,20 @@ function setup(){
   ST=stockStats();
   $("hq").innerHTML=[[0,"3 mo"],[1,"6 mo"],[2,"9 mo"],[3,"1 yr"],[7,"5 yrs"],[12,"10 yrs"]].map(q=>`<button class="chip sm" data-h="${q[0]}">${q[1]}</button>`).join("");
   $("pre").innerHTML=[[100,0,"All FD"],[60,40,"Safe"],[40,30,"Balanced"],[10,30,"Growth"]].map(p=>`<button class="chip sm" data-fd="${p[0]}" data-ut="${p[1]}">${p[2]}</button>`).join("");
-  $("bank").innerHTML=`<option value="best">Best rate for your time</option>`+D.fd.banks.filter(b=>b.rates["12"]!=null).map((b,i)=>`<option value="${D.fd.banks.indexOf(b)}">${esc(b.name)}</option>`).join("");
+  $("bank").innerHTML=`<option value="best">Best rate for your time</option>`+D.fd.banks.filter(b=>b.rates["3"]!=null&&b.rates["12"]!=null).map((b,i)=>`<option value="${D.fd.banks.indexOf(b)}">${esc(b.name)}</option>`).join("");
   const groups={};D.funds.list.forEach((f,i)=>{(groups[f.type]=groups[f.type]||[]).push(`<option value="${i}">${esc(f.mgr+" "+f.name)}</option>`)});
   $("fund").innerHTML=Object.keys(UT).filter(k=>groups[k]).map(k=>`<optgroup label="${UT[k][0]}">${groups[k].join("")}</optgroup>`).join("");
   $("inf").innerHTML=`<button class="chip sm" data-inf="latest">Latest ${D.inflation.latest.toFixed(1)}%</button><button class="chip sm" data-inf="target">Central Bank target ${D.inflation.target.toFixed(0)}%</button>`;
   S.tax=D.tax.default;
   $("tax").innerHTML=D.tax.rates.map(t=>`<button class="chip${t.v===10?" wide":""}" data-tax="${t.v}">${t.label}</button>`).join("");
-  $("terms").innerHTML=D.fd.terms.map(t=>`<button class="chip" data-term="${t}">${t<12?t+" months":t===12?"12 months":(t/12)+" years"}</button>`).join("");
+  $("terms").innerHTML=D.fd.terms.map(t=>`<button class="chip" data-term="${t}">${t<12?t+" months":t===12?"1 year":(t/12)+" years"}</button>`).join("");
   const days=[...new Set(D.fd.specials.map(s=>s.days))].sort((a,b)=>a-b);
   $("specs").innerHTML=days.map(d=>`<button class="chip" data-term="d${d}">${d} days</button>`).join("");
   $("uttypes").innerHTML=[["all","All funds"]].concat(Object.keys(UT).map(k=>[k,UT[k][0]])).map(t=>`<button class="chip sm" data-utt="${t[0]}">${t[1]}</button>`).join("");
   $("typecards").innerHTML=Object.keys(UT).map(k=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>${UT[k][0]}</b><span class="risk ${UT[k][2]}">${UT[k][1]} risk</span></div><p>${UT[k][3]}</p></div>`).join("");
   const s1=ST[1],s10=ST[10];
   $("how").innerHTML=[
-    `<li><b>Fixed deposits</b> use each bank's published rate for the term that matches your time: 3 or 6 months, 9 months as a 6-month then a 3-month deposit, and a year or more as a 12-month deposit renewed each year at today's rate. Rates as of ${fd8(D.fd.asOf)}.</li>`,
+    `<li><b>Fixed deposits</b>: for your time period we pick the best way to cover it with the bank's own terms (3 and 6 months, 1, 2, 3 and 5 years), with interest paid at maturity. For example, 2 years uses a 2-year FD if that pays more than two 1-year FDs, and 4 years might be a 3-year then a 1-year FD. Any follow-on deposit is assumed to get today's rate. Rates as of ${fd8(D.fd.asOf)}.</li>`,
     `<li><b>Unit trusts</b>: for money market, income and gilt funds we use the fund's 2025 return, because these track current interest rates. For balanced and equity funds we use the 5-year average, because single years swing widely. Range uses the fund's own best and worst periods since 2021. Figures from the Unit Trust Association of Sri Lanka.</li>`,
     `<li><b>Stock market</b> uses the ${esc(D.stocks.index)} from ${ST.first} to ${ST.last}. For your time period we take every past period of the same length (for example every 10-year stretch) and show the middle one as typical, with the worst and best as the range. Typical single year: ${pc(s1.med)}; typical 10 years: ${pc(s10.med)} a year. ${esc(D.stocks.note)}</li>`,
     `<li><b>Inflation</b>: latest is ${D.inflation.latest}% (${esc(D.inflation.measure)}, ${esc(D.inflation.month)}). The Central Bank's target is ${D.inflation.target}%. Real gain is what your money is worth in today's prices.</li>`,
@@ -308,10 +315,9 @@ function render(){
   document.querySelectorAll("#pre .chip").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.fd===fdP&&+b.dataset.ut===utP));
   const fa=amt*fdP/100,ua=amt*utP/100,sa=amt*stP/100;
   $("afd").textContent=short(fa);$("aut").textContent=short(ua);$("ast").textContent=short(sa)+" · gets the rest";
-  const bank=S.bank==="best"?bestBank(m):D.fd.banks[+S.bank];
-  const termTxt=m===3?"3 months":m===6?"6 months":m===9?"6 + 3 months":"12 months, renewed each year";
-  const rUsed=m===3?bank.rates["3"]:m===6?bank.rates["6"]:m===9?null:bank.rates["12"];
-  $("fdn").textContent=bank.name+(rUsed!=null?" · "+rUsed.toFixed(2)+"%":" · "+bank.rates["6"].toFixed(2)+"% then "+bank.rates["3"].toFixed(2)+"%")+" for "+termTxt;
+  const bank=S.bank==="best"?bestBank(m,S.tax/100):D.fd.banks[+S.bank];
+  const pt=fdPlan(bank,m,S.tax/100).path;
+  $("fdn").textContent=bank.name+" · "+planText(bank,m,S.tax/100)+(pt.length>1?", one after another at today's rates":"");
   const f=D.funds.list[S.fund],ue=fundExp(f),ur=fundRange(f,yrs);
   $("fund").value=S.fund;
   $("utn").textContent=UT[f.type][0]+" fund · "+((f.type==="bal"||f.type==="eq")?"5-year average "+f.cagr5.toFixed(1)+"%":"2025 return "+f.r[f.r.length-1].toFixed(1)+"%");
