@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
 <style>
 :root{--bg:#f3f5f8;--surface:#fff;--surface2:#f8f9fb;--ink:#14192b;--muted:#5d6579;--line:#e1e5ee;--brand:#0e4a57;--hero-muted:#b9d6db;--saffron:#f2a33a;--accent:#0f7c8a;--accent-soft:#dff2f4;--fd:#2f6ed4;--ut:#7457e6;--st:#f2a33a;--display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
-*{box-sizing:border-box}
+*{box-sizing:border-box}html{scroll-behavior:smooth}#ut-how,#stx{scroll-margin-top:20px}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased}
 a{color:var(--accent)}a:hover{color:var(--brand)}
 button,select,input{font-family:inherit}
@@ -50,6 +50,8 @@ h2{font-family:var(--display);margin:0}
 input[type=range]{width:100%;accent-color:var(--brand);height:28px;margin:0}
 .ticks{position:relative;height:18px;font-size:12px;color:var(--muted)}.ticks span{position:absolute;top:0;white-space:nowrap;left:calc(var(--p,0) / 17 * (100% - 18px) + 9px);transform:translateX(-50%)}.ticks span:first-child{transform:none}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
+.ticks2{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.how-link{font-size:12px;font-weight:600;white-space:nowrap}
 .chip{font:500 14px var(--body);padding:9px 14px;min-height:44px;border-radius:999px;border:1px solid #d5dbe6;background:#fff;color:var(--ink);cursor:pointer;white-space:nowrap}
 .chip.sm{font-size:13px;padding:8px 12px}
 .hq{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:12px}.hq .chip{padding:8px 0;text-align:center}
@@ -156,6 +158,8 @@ footer.f a{margin-right:14px}
       <div>
         <label class="lbl" for="amt">Amount to invest</label>
         <div class="amt"><span>Rs</span><input id="amt" inputmode="numeric" autocomplete="off" value="1,000,000"></div>
+        <input id="amtr" type="range" min="50000" max="20000000" step="50000" value="1000000" aria-label="Amount to invest" style="margin-top:12px">
+        <div class="ticks2"><span>Rs 50k</span><span>Rs 10M</span><span>Rs 20M</span></div>
       </div>
       <div>
         <label class="lbl" for="hz"><span>How long</span><b id="hzl">5 years</b></label>
@@ -221,6 +225,7 @@ footer.f a{margin-right:14px}
     <div class="types" id="typecards"></div>
     <div class="card tbl" style="margin-top:16px"><table><thead><tr><th scope="col" style="width:34%">Fund</th><th scope="col" style="width:16%">Type</th><th scope="col" class="num" style="width:14%">2025 return</th><th scope="col" class="num" style="width:16%">5-year average</th><th scope="col" style="width:20%">Risk</th></tr></thead><tbody id="utrows"></tbody></table></div>
     <p class="small" id="utnote"></p>
+    <div class="card ex2" id="ut-how" style="margin-top:14px"><h3 style="font-family:var(--display);font-size:17px;margin:0">How unit trust gains are worked out</h3><p id="uthow" style="font-size:14px;color:var(--muted);line-height:1.6;margin:8px 0 0"></p></div>
   </section>
 
   <section class="blk" id="stx" aria-labelledby="stx-h">
@@ -328,11 +333,13 @@ function setup(){
   $("stx4").innerHTML=[`Stockbroker fees of roughly 1.1% each time you buy or sell aren't taken off.`,`The stretches overlap, so they aren't independent samples, and ${fl-f0} years is a short history for a market this jumpy. The ranges show what has happened, not what can't happen.`,`The current year is added once it ends, so recent months aren't in these figures yet.`,`Dividend yields change over time; ${D.stocks.divYield.toFixed(2)}% is one recent reading, not a promise.`].map(t=>`<li>${t}</li>`).join("");
   $("upd").textContent="Rates checked "+fd8(D.updated);
   $("hstats").innerHTML=`<span><b>${D.fd.banks.length}</b> banks' FD rates</span><span><b>${D.fd.specials.length}</b> special deposits</span><span><b>${D.funds.list.length}</b> unit trusts</span><span>Inflation <b>${D.inflation.latest}%</b></span><span>Updated ${fd8(D.updated)}</span>`;
+  $("uthow").textContent=`For money market, income and gilt funds we use the fund's 2025 return, because these funds follow current interest rates. For balanced and equity funds we use the fund's 5-year average, because single years swing widely (2025 alone was +30% to +50% for many of them). The range under "Your mix" uses the fund's own worst and best stretches since 2021 of the same length as your time period, up to 5 years. Returns are after the fund's fees. Tax: money market, income and gilt funds are taxed at your income tax rate; balanced and equity funds pay ${D.tax.cgt}% capital gains tax when you sell your units.`;
   $("utnote").textContent=`Returns are after fees, as reported to the Unit Trust Association of Sri Lanka (${D.funds.asOf}). Check each fund's fact sheet for fees and minimum investment.`;
 }
 
 function render(){
   const amt=S.amt,m=HM[S.h],yrs=m/12;
+  $("amtr").value=Math.min(Math.max(S.amt,50000),20000000);$("amtr").setAttribute("aria-valuetext",fmt(S.amt));
   $("hz").value=S.h;$("hzl").textContent=hl(m);
   document.querySelectorAll("#hq .chip").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.h===S.h));
   const fdP=S.fd,utP=S.ut,stP=100-S.fd-S.ut;
@@ -341,13 +348,13 @@ function render(){
   $("fdm").disabled=fdP<=0;$("fdp").disabled=fdP>=100;$("utm").disabled=utP<=0;$("utp").disabled=fdP+utP>=100;
   document.querySelectorAll("#pre .chip").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.fd===fdP&&+b.dataset.ut===utP));
   const fa=amt*fdP/100,ua=amt*utP/100,sa=amt*stP/100;
-  $("afd").textContent=short(fa);$("aut").textContent=short(ua);$("ast").textContent=short(sa)+" · gets the rest";
+  $("afd").textContent=short(fa);$("aut").textContent=short(ua);$("ast").innerHTML=esc(short(sa)+" · gets the rest · typical "+pc(ST[Math.min(Math.max(1,Math.round(HM[S.h]/12)),15)].med+divNet())+" a year")+' · <a class="how-link" href="#stx">How?</a>';
   const bank=S.bank==="best"?bestBank(m,S.tax/100):D.fd.banks[+S.bank];
   const pt=fdPlan(bank,m,S.tax/100).path;
   $("fdn").textContent=bank.name+" · "+planText(bank,m,S.tax/100)+(pt.length>1?", one after another at today's rates":"");
   const f=D.funds.list[S.fund],ue=fundExp(f),ur=fundRange(f,yrs);
   $("fund").value=S.fund;
-  $("utn").textContent=UT[f.type][0]+" fund · "+((f.type==="bal"||f.type==="eq")?"5-year average "+f.cagr5.toFixed(1)+"%":"2025 return "+f.r[f.r.length-1].toFixed(1)+"%");
+  $("utn").innerHTML=esc(UT[f.type][0]+" fund · "+((f.type==="bal"||f.type==="eq")?"5-year average "+f.cagr5.toFixed(1)+"%":"2025 return "+f.r[f.r.length-1].toFixed(1)+"%"))+' · <a class="how-link" href="#ut-how">How this is worked out</a>';
   const inf=(S.inf==="latest"?D.inflation.latest:D.inflation.target)/100;
   document.querySelectorAll("#inf .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.inf===S.inf));
   $("infn").textContent=S.inf==="latest"?"CCPI, "+D.inflation.month+". If it stays this high, it eats into every option.":"What the Central Bank aims for over time.";
@@ -364,8 +371,8 @@ function render(){
   $("pf").textContent=short(gF);$("pu").textContent=short(gU);$("ps").textContent=short(gS);
   $("mrng").innerHTML=`Based on past periods, this mix could end between <b>${short(lo)}</b> and <b>${short(hi)}</b>.`;
   const sAll=stockGrow(amt,m,"med"),fAll=fdGrowT(bank,amt,m,t),uAll=utGrowT(f,amt,ue,m,t);
-  const A=[["FD","var(--fd)",fAll,"After tax · fixed rate, "+bank.name,"Low","r-low"],["unit trust","var(--ut)",uAll,"After tax · "+f.mgr+" "+f.name,"Medium","r-med"],["stocks","var(--st)",sAll,"Typical "+(m<=12?"1-year":Math.round(yrs)+"-year")+" period: "+pc(ST[Math.min(Math.max(1,Math.round(yrs)),15)].med)+" + "+pc(divNet())+" dividends a year","High","r-high"]];
-  $("alls").innerHTML=A.map(a=>{const r=a[2]/defl-amt;return `<div class="card"><div class="t"><i class="dot" style="background:${a[1]}"></i><span style="white-space:nowrap">All in ${a[0]}</span><span class="risk ${a[5]}" style="margin-left:auto">${a[4]} risk</span></div><div class="v">${short(a[2])}</div><div class="s">${esc(a[3])}</div><div class="rg"><span>Real gain after inflation</span><b class="${r>=0?"pos":"neg"}">${sg(r)}</b></div></div>`}).join("");
+  const A=[["FD","var(--fd)",fAll,"After tax · fixed rate, "+bank.name,"Low","r-low",""],["unit trust","var(--ut)",uAll,"After tax · "+f.mgr+" "+f.name,"Medium","r-med","#ut-how"],["stocks","var(--st)",sAll,"Typical "+(m<=12?"1-year":Math.round(yrs)+"-year")+" period: "+pc(ST[Math.min(Math.max(1,Math.round(yrs)),15)].med)+" + "+pc(divNet())+" dividends a year","High","r-high","#stx"]];
+  $("alls").innerHTML=A.map(a=>{const r=a[2]/defl-amt;return `<div class="card"><div class="t"><i class="dot" style="background:${a[1]}"></i><span style="white-space:nowrap">All in ${a[0]}</span><span class="risk ${a[5]}" style="margin-left:auto">${a[4]} risk</span></div><div class="v">${short(a[2])}</div><div class="s">${esc(a[3])}${a[6]?` <a class="how-link" href="${a[6]}">How it's worked out</a>`:""}</div><div class="rg"><span>Real gain after inflation</span><b class="${r>=0?"pos":"neg"}">${sg(r)}</b></div></div>`}).join("");
   const steps=m<=12?[3,6,9,12].filter(x=>x<=m):Array.from({length:m/12},(_,i)=>(i+1)*12);
   const max=Math.max(mix,1);
   const B=steps.map(x=>{const f1=fdGrowT(bank,fa,x,t),u1=utGrowT(f,ua,ue,x,t),s1=stockGrow(sa,x,"med");return {x,f1,u1,s1,t:f1+u1+s1}});
@@ -398,6 +405,7 @@ function renderUt(){
 
 let tmr=null;const track=()=>{clearTimeout(tmr);tmr=setTimeout(()=>send("invest_calc",{amount:S.amt,months:HM[S.h],fd:S.fd,ut:S.ut,st:100-S.fd-S.ut}),1500)};
 function bind(){
+  $("amtr").addEventListener("input",e=>{S.amt=+e.target.value;$("amt").value=S.amt.toLocaleString("en-US");render();track()});
   $("amt").addEventListener("input",e=>{const v=parseInt(e.target.value.replace(/[^0-9]/g,""),10)||0;S.amt=Math.min(v,1e11);const p=e.target.selectionStart,l=e.target.value.length;e.target.value=S.amt?S.amt.toLocaleString("en-US"):"";const d=e.target.value.length-l;try{e.target.setSelectionRange(p+d,p+d)}catch(_){ }render();track()});
   $("hz").addEventListener("input",e=>{S.h=+e.target.value;render();track()});
   document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
