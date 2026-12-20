@@ -21,8 +21,8 @@
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased}
 a{color:var(--accent)}a:hover{color:var(--brand)}
 button,select,input{font-family:inherit}
-.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
-.hero{background:var(--brand);color:#fff;padding:18px 0 64px}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hero{background:radial-gradient(120% 140% at 100% 0%,#12707f 0%,var(--brand) 55%);color:#fff;padding:26px 0 76px}
 .topnav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:20px;color:#fff;text-decoration:none}
 .logo svg{width:30px;height:30px}.logo b{color:var(--saffron)}
@@ -30,11 +30,12 @@ button,select,input{font-family:inherit}
 .tabs2 a{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:var(--hero-muted);text-decoration:none;padding:10px 18px;border-radius:999px;min-height:44px}
 .tabs2 a:hover{color:#fff}.tabs2 a[aria-current]{background:#fff;color:var(--brand)}
 .tabs2 svg{width:16px;height:16px}
-.hero h1{font-family:var(--display);font-size:clamp(30px,5vw,46px);line-height:1.08;letter-spacing:-.02em;margin:34px 0 0;max-width:760px}
+.hero h1{font-family:var(--display);font-size:clamp(30px,5.2vw,52px);font-weight:800;line-height:1.02;letter-spacing:-.025em;margin:28px 0 0;max-width:820px}
+.hstats{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.hstats span{font-size:14px;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:7px 14px}.hstats b{color:var(--saffron);font-weight:600;font-family:var(--mono);font-size:13px}
 .hero h1 em{font-style:normal;color:var(--saffron)}
-.hero p{color:var(--hero-muted);font-size:17px;line-height:1.55;margin:12px 0 0;max-width:680px}
-main{margin-top:-30px;padding-bottom:64px}
-.grid{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start}
+.hero p{color:var(--hero-muted);font-size:16px;line-height:1.55;margin:12px 0 0;max-width:62ch}
+main{margin-top:-44px;padding-bottom:64px}
+.grid{display:flex;gap:22px;flex-wrap:wrap;align-items:stretch}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:18px}
 .plan{flex:1 1 340px;padding:24px;box-shadow:0 6px 24px rgba(14,74,87,.08);border:0;display:flex;flex-direction:column;gap:22px}
 .res{flex:2 1 540px;display:flex;flex-direction:column;gap:18px;min-width:0}
@@ -51,6 +52,7 @@ input[type=range]{width:100%;accent-color:var(--brand);height:28px;margin:0}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{font:500 14px var(--body);padding:9px 14px;min-height:44px;border-radius:999px;border:1px solid #d5dbe6;background:#fff;color:var(--ink);cursor:pointer;white-space:nowrap}
 .chip.sm{font-size:13px;padding:8px 12px}
+.hq{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:12px}.hq .chip{padding:8px 0;text-align:center}
 .chip[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
 .chip:focus-visible,.step:focus-visible,select:focus-visible{outline:3px solid var(--accent-soft);outline-offset:1px}
 .bar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:var(--st)}
@@ -67,28 +69,28 @@ input[type=range]{width:100%;accent-color:var(--brand);height:28px;margin:0}
 .box{background:var(--surface2);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:14px}
 select{width:100%;min-height:46px;border:1px solid #d5dbe6;border-radius:12px;padding:0 10px;font-size:14px;background:#fff;color:var(--ink)}
 .note{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.45}
-.mix{background:var(--brand);color:#fff;border-radius:18px;padding:24px 26px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.mix{background:var(--brand);color:#fff;border-radius:18px;padding:24px 26px;display:flex;justify-content:space-between;align-items:stretch;gap:28px;flex-wrap:wrap;box-shadow:0 6px 24px rgba(14,74,87,.12)}.mix>div:first-child{flex:1 1 260px}
 .kick{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--hero-muted)}
 .big{font:700 44px var(--display);margin-top:6px;line-height:1.05}
 .gain{font-size:16px;font-weight:600;color:#8fe0b0}
-.real{margin-top:14px;background:rgba(255,255,255,.08);border-radius:12px;padding:12px 14px;max-width:330px;font-size:15px}
+.real{margin-top:16px;background:rgba(255,255,255,.08);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.5}
 .real small{display:block;font-size:12px;color:var(--hero-muted);margin-bottom:4px}
-.parts{display:flex;flex-direction:column;gap:8px;font-size:14px;min-width:250px;justify-content:center;flex:1 1 250px}
+.parts{display:flex;flex-direction:column;gap:10px;font-size:14px;justify-content:center;flex:1 1 240px;border-left:1px solid rgba(255,255,255,.14);padding-left:26px}@media (max-width:640px){.parts{border-left:0;padding-left:0}}
 .parts div{display:flex;justify-content:space-between;gap:16px}
 .parts span{display:flex;align-items:center;gap:8px;color:var(--hero-muted)}
 .parts .rng{border-top:1px solid rgba(255,255,255,.18);padding-top:8px;color:var(--hero-muted);font-size:13px;display:block}
 .parts .rng b{color:#fff}
 .alls{display:flex;gap:14px;flex-wrap:wrap}
 .alls .card{flex:1 1 200px;padding:16px 18px}
-.alls .t{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--muted)}
+.alls .card{display:flex;flex-direction:column}.alls .t{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--muted)}
 .alls .v{font:700 26px var(--display);margin-top:6px}
 .alls .s{font-size:13px;color:var(--muted)}
-.alls .rg{font-size:13px;color:var(--muted);margin-top:8px;padding-top:8px;border-top:1px solid #eef1f6}
+.alls .rg{font-size:13px;color:var(--muted);margin-top:auto;padding-top:10px;border-top:1px solid #eef1f6;display:flex;justify-content:space-between;align-items:center;gap:6px 8px;flex-wrap:wrap}.alls .s{margin-bottom:10px;min-height:2.9em;line-height:1.45}
 .pos{color:#1d6b3f}.neg{color:#b3261e}
-.chart{padding:22px}
+.chart{padding:22px;flex:1;display:flex;flex-direction:column}
 .chead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .legend{display:flex;gap:14px;font-size:13px;color:var(--muted)}.legend span{display:flex;align-items:center;gap:6px}
-.bars{display:flex;align-items:flex-end;gap:8px;height:220px;margin-top:22px;border-bottom:1px solid var(--line);padding:0 4px}
+.bars{display:flex;align-items:flex-end;gap:8px;flex:1;min-height:220px;margin-top:22px;border-bottom:1px solid var(--line);padding:0 4px}
 .col{flex:1 1 0;max-width:70px;margin:0 auto;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
 .col i{display:block}
 .col i:first-child{border-radius:4px 4px 0 0}
@@ -141,6 +143,7 @@ footer.f a{margin-right:14px}
     </nav>
     <h1>What could your money <em>grow to?</em></h1>
     <p>Mix fixed deposits, unit trusts and the stock market, and see what your money could become from 3 months to 15 years, before and after inflation.</p>
+    <div class="hstats" id="hstats"></div>
   </div>
 </header>
 
@@ -156,7 +159,7 @@ footer.f a{margin-right:14px}
         <label class="lbl" for="hz"><span>How long</span><b id="hzl">5 years</b></label>
         <input id="hz" type="range" min="0" max="17" step="1" value="7">
         <div class="ticks"><span>3 months</span><span>1 year</span><span>15 years</span></div>
-        <div class="chips" id="hq" style="margin-top:10px"></div>
+        <div class="hq" id="hq"></div>
       </div>
       <div>
         <div class="lbl"><span>Split your money</span></div>
@@ -166,7 +169,7 @@ footer.f a{margin-right:14px}
           <div class="arow"><span class="dot" style="background:var(--ut)"></span><span class="aname"><b>Unit trust</b><span class="risk r-med">Medium risk</span><small id="aut"></small></span><button class="step" id="utm" aria-label="Less in unit trust">−</button><span class="pct" id="put" aria-live="polite"></span><button class="step" id="utp" aria-label="More in unit trust">+</button></div>
           <div class="arow"><span class="dot" style="background:var(--st)"></span><span class="aname"><b>Stock market</b><span class="risk r-high">High risk</span><small id="ast"></small></span><span class="pct" id="pst" style="width:142px;text-align:right"></span></div>
         </div>
-        <div class="chips" id="pre" style="margin-top:12px"></div>
+        <div class="hq" id="pre" style="grid-template-columns:repeat(4,minmax(0,1fr))"></div>
       </div>
       <div class="box">
         <div><label class="lbl" for="bank" style="margin-bottom:6px">FD with which bank?</label><select id="bank"></select><div class="note" id="fdn"></div></div>
@@ -283,6 +286,7 @@ function setup(){
     `<li>Sources: <a href="${esc(D.fd.sources[0])}" rel="noopener" target="_blank">FD rate comparison</a>, bank rate pages linked in the table, <a href="${esc(D.funds.source)}" rel="noopener" target="_blank">UTASL fund performance</a>, <a href="${esc(D.stocks.sources[0])}" rel="noopener" target="_blank">ASPI history</a>, <a href="${esc(D.inflation.source)}" rel="noopener" target="_blank">CBSL inflation</a>.</li>`
   ].join("");
   $("upd").textContent="Rates checked "+fd8(D.updated);
+  $("hstats").innerHTML=`<span><b>${D.fd.banks.length}</b> banks' FD rates</span><span><b>${D.fd.specials.length}</b> special deposits</span><span><b>${D.funds.list.length}</b> unit trusts</span><span>Inflation <b>${D.inflation.latest}%</b></span><span>Updated ${fd8(D.updated)}</span>`;
   $("utnote").textContent=`Returns are after fees, as reported to the Unit Trust Association of Sri Lanka (${D.funds.asOf}). Check each fund's fact sheet for fees and minimum investment.`;
 }
 
@@ -316,8 +320,8 @@ function render(){
   $("pf").textContent=short(gF);$("pu").textContent=short(gU);$("ps").textContent=short(gS);
   $("mrng").innerHTML=`Based on past periods, this mix could end between <b>${short(lo)}</b> and <b>${short(hi)}</b>.`;
   const sAll=stockGrow(amt,m,"med"),fAll=fdGrow(bank,amt,m),uAll=amt*Math.pow(1+ue,yrs);
-  const A=[["FD","var(--fd)",fAll,"Fixed rate · "+bank.name,"Low","r-low"],["unit trust","var(--ut)",uAll,f.mgr+" "+f.name,"Medium","r-med"],["stocks","var(--st)",sAll,"Typical past "+hl(m)+": "+pc(ST[Math.min(Math.max(1,Math.round(yrs)),15)].med)+" a year","High","r-high"]];
-  $("alls").innerHTML=A.map(a=>{const r=a[2]/defl-amt;return `<div class="card"><div class="t"><i class="dot" style="background:${a[1]}"></i>All in ${a[0]}<span class="risk ${a[5]}" style="margin-left:auto">${a[4]} risk</span></div><div class="v">${short(a[2])}</div><div class="s">${esc(a[3])}</div><div class="rg">Real gain <b class="${r>=0?"pos":"neg"}">${sg(r)}</b></div></div>`}).join("");
+  const A=[["FD","var(--fd)",fAll,"Fixed rate · "+bank.name,"Low","r-low"],["unit trust","var(--ut)",uAll,f.mgr+" "+f.name,"Medium","r-med"],["stocks","var(--st)",sAll,"Typical "+(m<=12?"1-year":Math.round(yrs)+"-year")+" period: "+pc(ST[Math.min(Math.max(1,Math.round(yrs)),15)].med)+" a year","High","r-high"]];
+  $("alls").innerHTML=A.map(a=>{const r=a[2]/defl-amt;return `<div class="card"><div class="t"><i class="dot" style="background:${a[1]}"></i><span style="white-space:nowrap">All in ${a[0]}</span><span class="risk ${a[5]}" style="margin-left:auto">${a[4]} risk</span></div><div class="v">${short(a[2])}</div><div class="s">${esc(a[3])}</div><div class="rg"><span>Real gain after inflation</span><b class="${r>=0?"pos":"neg"}">${sg(r)}</b></div></div>`}).join("");
   const steps=m<=12?[3,6,9,12].filter(x=>x<=m):Array.from({length:m/12},(_,i)=>(i+1)*12);
   const max=Math.max(mix,1);
   const B=steps.map(x=>{const f1=fdGrow(bank,fa,x),u1=ua*Math.pow(1+ue,x/12),s1=stockGrow(sa,x,"med");return {x,f1,u1,s1,t:f1+u1+s1}});

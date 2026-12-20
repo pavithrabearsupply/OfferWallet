@@ -21,7 +21,7 @@
      "12": 10.0,
      "24": 11.0
     },
-    "url": "https://www.combank.lk/"
+    "url": "https://www.combank.lk/rates-tariff"
    },
    {
     "name": "HNB",
@@ -47,7 +47,7 @@
      "12": 10.0,
      "24": 11.25
     },
-    "url": "https://www.sampath.lk/"
+    "url": "https://www.sampath.lk/rates-and-charges?activeTab=interest-rates"
    },
    {
     "name": "Seylan Bank",
@@ -272,6 +272,46 @@
     "name": "Power FD",
     "url": "https://sdb.lk/rates",
     "asOf": "2026-10-28"
+   },
+   {
+    "bank": "Commercial Bank",
+    "short": "CB",
+    "days": 100,
+    "rate": 11.0,
+    "min": "Rs 500,000",
+    "name": "Special 100 Days FD",
+    "url": "https://www.combank.lk/rates-tariff",
+    "asOf": "2026-12-11"
+   },
+   {
+    "bank": "Commercial Bank",
+    "short": "CB",
+    "days": 200,
+    "rate": 10.5,
+    "min": "Rs 500,000",
+    "name": "Special 200 Days FD",
+    "url": "https://www.combank.lk/rates-tariff",
+    "asOf": "2026-12-11"
+   },
+   {
+    "bank": "Sampath Bank",
+    "short": "SB",
+    "days": 100,
+    "rate": 10.0,
+    "min": null,
+    "name": "Normal FD · 100 days",
+    "url": "https://www.sampath.lk/rates-and-charges?activeTab=interest-rates",
+    "asOf": "2026-12-10"
+   },
+   {
+    "bank": "Sampath Bank",
+    "short": "SB",
+    "days": 200,
+    "rate": 10.0,
+    "min": null,
+    "name": "Normal FD · 200 days",
+    "url": "https://www.sampath.lk/rates-and-charges?activeTab=interest-rates",
+    "asOf": "2026-12-10"
    }
   ],
   "sources": [
