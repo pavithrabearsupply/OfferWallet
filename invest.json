@@ -655,5 +655,54 @@
     "cagr5": 16.19
    }
   ]
+ },
+ "tax": {
+  "rates": [
+   {
+    "v": 10,
+    "label": "Just the 10% the bank deducts",
+    "note": "What the bank takes off interest (Advance Income Tax). Use this if you don't file a tax return."
+   },
+   {
+    "v": 0,
+    "label": "0%",
+    "note": "Your total income is under Rs 1.8M a year. Give your bank a self-declaration and no tax is deducted."
+   },
+   {
+    "v": 6,
+    "label": "6%"
+   },
+   {
+    "v": 12,
+    "label": "12%",
+    "note": "New band from April 2027 (Budget 2027)."
+   },
+   {
+    "v": 18,
+    "label": "18%"
+   },
+   {
+    "v": 24,
+    "label": "24%"
+   },
+   {
+    "v": 30,
+    "label": "30%"
+   },
+   {
+    "v": 36,
+    "label": "36%"
+   }
+  ],
+  "default": 10,
+  "ait": 10,
+  "cgt": 15,
+  "relief": 1800000,
+  "sources": [
+   "https://simplebooks.com/srilanka/withholding-tax-sri-lanka/",
+   "https://anybanq.lk/income-tax/rates",
+   "https://taxable.lk/blog/unit-trust-tax-sri-lanka",
+   "https://lankantax.com/capital-gains-tax-sri-lanka/"
+  ]
  }
 }

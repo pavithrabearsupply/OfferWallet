@@ -66,13 +66,14 @@ input[type=range]{width:100%;accent-color:var(--brand);height:28px;margin:0}
 .step{width:44px;height:44px;border-radius:12px;border:1px solid #d5dbe6;background:#fff;font:600 20px var(--body);color:var(--brand);cursor:pointer}
 .step:disabled{opacity:.4;cursor:default}
 .pct{width:44px;text-align:center;font-weight:700}
+.taxg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.taxg .chip{padding:8px 4px;text-align:center;font-size:13px}.taxg .chip.wide{grid-column:1/-1}
 .box{background:var(--surface2);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:14px}
 select{width:100%;min-height:46px;border:1px solid #d5dbe6;border-radius:12px;padding:0 10px;font-size:14px;background:#fff;color:var(--ink)}
 .note{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.45}
 .mix{background:var(--brand);color:#fff;border-radius:18px;padding:24px 26px;display:flex;justify-content:space-between;align-items:stretch;gap:28px;flex-wrap:wrap;box-shadow:0 6px 24px rgba(14,74,87,.12)}.mix>div:first-child{flex:1 1 260px}
 .kick{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--hero-muted)}
 .big{font:700 44px var(--display);margin-top:6px;line-height:1.05}
-.gain{font-size:16px;font-weight:600;color:#8fe0b0}
+.gain{font-size:16px;font-weight:600;color:#8fe0b0}.taxline{font-size:13px;color:var(--hero-muted);margin-top:4px}
 .real{margin-top:16px;background:rgba(255,255,255,.08);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.5}
 .real small{display:block;font-size:12px;color:var(--hero-muted);margin-bottom:4px}
 .parts{display:flex;flex-direction:column;gap:10px;font-size:14px;justify-content:center;flex:1 1 240px;border-left:1px solid rgba(255,255,255,.14);padding-left:26px}@media (max-width:640px){.parts{border-left:0;padding-left:0}}
@@ -142,7 +143,7 @@ footer.f a{margin-right:14px}
       </div>
     </nav>
     <h1>What could your money <em>grow to?</em></h1>
-    <p>Mix fixed deposits, unit trusts and the stock market, and see what your money could become from 3 months to 15 years, before and after inflation.</p>
+    <p>Mix fixed deposits, unit trusts and the stock market, and see what your money could become from 3 months to 15 years, after tax and inflation.</p>
     <div class="hstats" id="hstats"></div>
   </div>
 </header>
@@ -175,6 +176,7 @@ footer.f a{margin-right:14px}
         <div><label class="lbl" for="bank" style="margin-bottom:6px">FD with which bank?</label><select id="bank"></select><div class="note" id="fdn"></div></div>
         <div><label class="lbl" for="fund" style="margin-bottom:6px">Which unit trust?</label><select id="fund"></select><div class="note" id="utn"></div></div>
         <div><div class="lbl" style="margin-bottom:6px"><span>Inflation to allow for</span></div><div class="chips" id="inf"></div><div class="note" id="infn"></div></div>
+        <div><div class="lbl" style="margin-bottom:6px"><span>Your income tax rate</span></div><div class="taxg" id="tax"></div><div class="note" id="taxn"></div></div>
       </div>
     </section>
 
@@ -183,7 +185,7 @@ footer.f a{margin-right:14px}
         <div>
           <div class="kick" id="mk">Your mix</div>
           <div class="big" id="mend">–</div>
-          <div class="gain" id="mgain"></div>
+          <div class="gain" id="mgain"></div><div class="taxline" id="mtax"></div>
           <div class="real"><small id="rl">After inflation</small>Worth <b id="rend"></b> in today's money<br>Real gain <b id="rgain"></b></div>
         </div>
         <div class="parts">
@@ -195,7 +197,7 @@ footer.f a{margin-right:14px}
       </div>
       <div class="alls" id="alls"></div>
       <div class="card chart">
-        <div class="chead"><h2 style="font-size:20px">How your mix grows</h2><div class="legend"><span><i class="dot" style="background:var(--fd)"></i>FD</span><span><i class="dot" style="background:var(--ut)"></i>Unit trust</span><span><i class="dot" style="background:var(--st)"></i>Stocks</span></div></div>
+        <div class="chead"><h2 style="font-size:20px">How your mix grows, after tax</h2><div class="legend"><span><i class="dot" style="background:var(--fd)"></i>FD</span><span><i class="dot" style="background:var(--ut)"></i>Unit trust</span><span><i class="dot" style="background:var(--st)"></i>Stocks</span></div></div>
         <div class="bars" id="bars" role="img"></div>
         <div class="xl" id="xl"></div>
       </div>
@@ -209,8 +211,8 @@ footer.f a{margin-right:14px}
       <div class="special"><div class="glabel">Special deposit schemes</div><div class="chips" id="specs"></div></div>
     </div>
     <p class="small" id="fdnote" style="margin-top:14px"></p>
-    <div class="card tbl"><table><thead><tr><th scope="col" style="width:6%">#</th><th scope="col" style="width:34%">Bank</th><th scope="col" class="num" style="width:14%">Rate p.a.</th><th scope="col" class="num" style="width:18%">You earn</th><th scope="col" class="num" style="width:14%">Min. deposit</th><th scope="col" class="num" style="width:14%">Rates</th></tr></thead><tbody id="fdrows"></tbody></table></div>
-    <p class="small">Published rates for individuals, interest paid at maturity, before withholding tax. Rates change often, so confirm with the bank before you deposit.</p>
+    <div class="card tbl"><table><thead><tr><th scope="col" style="width:6%">#</th><th scope="col" style="width:34%">Bank</th><th scope="col" class="num" style="width:14%">Rate p.a.</th><th scope="col" class="num" style="width:14%">You earn</th><th scope="col" class="num" style="width:14%" id="fdtaxh">After tax</th><th scope="col" class="num" style="width:12%">Min. deposit</th><th scope="col" class="num" style="width:12%">Rates</th></tr></thead><tbody id="fdrows"></tbody></table></div>
+    <p class="small">Published rates for individuals, interest paid at maturity. "You earn" is before tax; "After tax" uses the income tax rate you picked above. Rates change often, so confirm with the bank before you deposit.</p>
   </section>
 
   <section class="blk" id="ut" aria-labelledby="ut-h">
@@ -242,7 +244,7 @@ const pc=x=>(x*100).toFixed(1)+"%";
 const HM=[3,6,9].concat(Array.from({length:15},(_,i)=>(i+1)*12));
 const hl=m=>m<12?m+" months":(m/12)+(m===12?" year":" years");
 const UT={mm:["Money market","Low","r-low","Short-term deposits and Treasury bills. Steady, close to FD rates, easy to withdraw."],inc:["Income","Low–medium","r-lm","Bonds and corporate debt. Usually a little above FDs over time, with small ups and downs."],gilt:["Gilt-edged","Low–medium","r-lm","Government securities only. Moves with interest rates."],bal:["Balanced","Medium","r-med","A mix of bonds and shares. Moves with the market, but less than shares alone."],eq:["Equity","High","r-high","Mostly CSE shares. Highest long-run growth, can fall sharply in bad years."]};
-const S={amt:1000000,h:7,fd:40,ut:30,bank:"best",fund:0,inf:"latest",term:"12",utType:"all"};
+const S={amt:1000000,h:7,fd:40,ut:30,bank:"best",fund:0,inf:"latest",term:"12",utType:"all",tax:10};
 let D=null,ST=null;
 
 function stockStats(){
@@ -262,6 +264,8 @@ function fdGrow(b,x,m){
   if(m===9)return x*(1+fdRate(b,"6")/2)*(1+fdRate(b,"3")/4);
   return x*Math.pow(1+fdRate(b,"12"),m/12);}
 function bestBank(m){const ok=D.fd.banks.filter(b=>b.rates["3"]!=null&&b.rates["6"]!=null&&b.rates["12"]!=null);return ok.reduce((a,b)=>fdGrow(b,1,m)>fdGrow(a,1,m)?b:a)}
+function fdGrowT(b,x,m,t){const g=fdGrow(b,1,m);if(m<12)return x*(1+(g-1)*(1-t));const r=fdRate(b,"12");return x*Math.pow(1+r*(1-t),m/12)}
+function utGrowT(f,x,r,m,t){const yrs=m/12;if(f.type==="bal"||f.type==="eq"){const e=x*Math.pow(1+r,yrs);return e>x?x+(e-x)*(1-D.tax.cgt/100):e}return x*Math.pow(1+r*(1-t),yrs)}
 function stockGrow(x,m,k){const n=Math.max(1,Math.round(m/12)),s=ST[Math.min(n,15)];const r=s[k];return x*Math.pow(1+r,m/12)}
 
 function setup(){
@@ -272,6 +276,8 @@ function setup(){
   const groups={};D.funds.list.forEach((f,i)=>{(groups[f.type]=groups[f.type]||[]).push(`<option value="${i}">${esc(f.mgr+" "+f.name)}</option>`)});
   $("fund").innerHTML=Object.keys(UT).filter(k=>groups[k]).map(k=>`<optgroup label="${UT[k][0]}">${groups[k].join("")}</optgroup>`).join("");
   $("inf").innerHTML=`<button class="chip sm" data-inf="latest">Latest ${D.inflation.latest.toFixed(1)}%</button><button class="chip sm" data-inf="target">Central Bank target ${D.inflation.target.toFixed(0)}%</button>`;
+  S.tax=D.tax.default;
+  $("tax").innerHTML=D.tax.rates.map(t=>`<button class="chip${t.v===10?" wide":""}" data-tax="${t.v}">${t.label}</button>`).join("");
   $("terms").innerHTML=D.fd.terms.map(t=>`<button class="chip" data-term="${t}">${t<12?t+" months":t===12?"12 months":(t/12)+" years"}</button>`).join("");
   const days=[...new Set(D.fd.specials.map(s=>s.days))].sort((a,b)=>a-b);
   $("specs").innerHTML=days.map(d=>`<button class="chip" data-term="d${d}">${d} days</button>`).join("");
@@ -283,6 +289,7 @@ function setup(){
     `<li><b>Unit trusts</b>: for money market, income and gilt funds we use the fund's 2025 return, because these track current interest rates. For balanced and equity funds we use the 5-year average, because single years swing widely. Range uses the fund's own best and worst periods since 2021. Figures from the Unit Trust Association of Sri Lanka.</li>`,
     `<li><b>Stock market</b> uses the ${esc(D.stocks.index)} from ${ST.first} to ${ST.last}. For your time period we take every past period of the same length (for example every 10-year stretch) and show the middle one as typical, with the worst and best as the range. Typical single year: ${pc(s1.med)}; typical 10 years: ${pc(s10.med)} a year. ${esc(D.stocks.note)}</li>`,
     `<li><b>Inflation</b>: latest is ${D.inflation.latest}% (${esc(D.inflation.measure)}, ${esc(D.inflation.month)}). The Central Bank's target is ${D.inflation.target}%. Real gain is what your money is worth in today's prices.</li>`,
+    `<li><b>Tax</b>: FD interest and the interest earned inside money market, income and gilt funds are taxed at your income tax rate (the first Rs 1.8M of yearly income is tax-free, then 6% to 36%). Banks deduct ${D.tax.ait}% upfront and the difference is settled on your tax return. For balanced and equity unit trusts, the gain when you sell your units is taxed as a capital gain at ${D.tax.cgt}% (small gains under Rs 50,000, with total gains under Rs 600,000 a year, are exempt; we don't apply that exemption). Gains on shares listed on the Colombo Stock Exchange are not taxed. Dividends have 15% taken at source, but the index figures used here already leave dividends out. Interest that is taxed each year is assumed to be taxed as it is earned, so less of it compounds. <a href="${esc(D.tax.sources[0])}" target="_blank" rel="noopener">Interest tax</a> · <a href="${esc(D.tax.sources[1])}" target="_blank" rel="noopener">income tax slabs</a> · <a href="${esc(D.tax.sources[2])}" target="_blank" rel="noopener">unit trust tax</a> · <a href="${esc(D.tax.sources[3])}" target="_blank" rel="noopener">capital gains tax</a>.</li>`,
     `<li>Sources: <a href="${esc(D.fd.sources[0])}" rel="noopener" target="_blank">FD rate comparison</a>, bank rate pages linked in the table, <a href="${esc(D.funds.source)}" rel="noopener" target="_blank">UTASL fund performance</a>, <a href="${esc(D.stocks.sources[0])}" rel="noopener" target="_blank">ASPI history</a>, <a href="${esc(D.inflation.source)}" rel="noopener" target="_blank">CBSL inflation</a>.</li>`
   ].join("");
   $("upd").textContent="Rates checked "+fd8(D.updated);
@@ -312,19 +319,23 @@ function render(){
   document.querySelectorAll("#inf .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.inf===S.inf));
   $("infn").textContent=S.inf==="latest"?"CCPI, "+D.inflation.month+". If it stays this high, it eats into every option.":"What the Central Bank aims for over time.";
   const defl=Math.pow(1+inf,yrs);
-  const gF=fdGrow(bank,fa,m),gU=ua*Math.pow(1+ue,yrs),gS=stockGrow(sa,m,"med"),mix=gF+gU+gS;
-  const lo=gF+ua*Math.pow(1+ur[0],yrs)+stockGrow(sa,m,"lo"),hi=gF+ua*Math.pow(1+ur[1],yrs)+stockGrow(sa,m,"hi");
-  $("mk").textContent="Your mix · after "+hl(m);$("mend").textContent=short(mix);$("mgain").textContent=sg(mix-amt)+" expected";
+  const t=S.tax/100;
+  document.querySelectorAll("#tax .chip").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.tax===S.tax));
+  const tn=D.tax.rates.find(x=>x.v===S.tax);$("taxn").textContent=(tn&&tn.note?tn.note+" ":"")+"Applies to FD and money market, income and gilt fund interest. Balanced and equity funds: "+D.tax.cgt+"% capital gains tax. Shares: no tax on gains.";
+  const pre=fdGrow(bank,fa,m)+ua*Math.pow(1+ue,yrs)+stockGrow(sa,m,"med");
+  const gF=fdGrowT(bank,fa,m,t),gU=utGrowT(f,ua,ue,m,t),gS=stockGrow(sa,m,"med"),mix=gF+gU+gS;
+  const lo=gF+utGrowT(f,ua,ur[0],m,t)+stockGrow(sa,m,"lo"),hi=gF+utGrowT(f,ua,ur[1],m,t)+stockGrow(sa,m,"hi");
+  $("mk").textContent="Your mix · after "+hl(m)+" and tax";$("mend").textContent=short(mix);$("mgain").textContent=sg(mix-amt)+" expected after tax";$("mtax").textContent="Before tax "+short(pre)+" · tax about "+short(Math.max(0,pre-mix));
   $("rl").textContent="After "+(inf*100).toFixed(1)+"% inflation a year";
   $("rend").textContent=short(mix/defl);const rg=mix/defl-amt;$("rgain").textContent=sg(rg);$("rgain").style.color=rg>=0?"#8fe0b0":"#ffb4a6";
   $("pf").textContent=short(gF);$("pu").textContent=short(gU);$("ps").textContent=short(gS);
   $("mrng").innerHTML=`Based on past periods, this mix could end between <b>${short(lo)}</b> and <b>${short(hi)}</b>.`;
-  const sAll=stockGrow(amt,m,"med"),fAll=fdGrow(bank,amt,m),uAll=amt*Math.pow(1+ue,yrs);
-  const A=[["FD","var(--fd)",fAll,"Fixed rate · "+bank.name,"Low","r-low"],["unit trust","var(--ut)",uAll,f.mgr+" "+f.name,"Medium","r-med"],["stocks","var(--st)",sAll,"Typical "+(m<=12?"1-year":Math.round(yrs)+"-year")+" period: "+pc(ST[Math.min(Math.max(1,Math.round(yrs)),15)].med)+" a year","High","r-high"]];
+  const sAll=stockGrow(amt,m,"med"),fAll=fdGrowT(bank,amt,m,t),uAll=utGrowT(f,amt,ue,m,t);
+  const A=[["FD","var(--fd)",fAll,"After tax · fixed rate, "+bank.name,"Low","r-low"],["unit trust","var(--ut)",uAll,"After tax · "+f.mgr+" "+f.name,"Medium","r-med"],["stocks","var(--st)",sAll,"No tax on share gains · typical "+(m<=12?"1-year":Math.round(yrs)+"-year")+" period: "+pc(ST[Math.min(Math.max(1,Math.round(yrs)),15)].med)+" a year","High","r-high"]];
   $("alls").innerHTML=A.map(a=>{const r=a[2]/defl-amt;return `<div class="card"><div class="t"><i class="dot" style="background:${a[1]}"></i><span style="white-space:nowrap">All in ${a[0]}</span><span class="risk ${a[5]}" style="margin-left:auto">${a[4]} risk</span></div><div class="v">${short(a[2])}</div><div class="s">${esc(a[3])}</div><div class="rg"><span>Real gain after inflation</span><b class="${r>=0?"pos":"neg"}">${sg(r)}</b></div></div>`}).join("");
   const steps=m<=12?[3,6,9,12].filter(x=>x<=m):Array.from({length:m/12},(_,i)=>(i+1)*12);
   const max=Math.max(mix,1);
-  const B=steps.map(x=>{const f1=fdGrow(bank,fa,x),u1=ua*Math.pow(1+ue,x/12),s1=stockGrow(sa,x,"med");return {x,f1,u1,s1,t:f1+u1+s1}});
+  const B=steps.map(x=>{const f1=fdGrowT(bank,fa,x,t),u1=utGrowT(f,ua,ue,x,t),s1=stockGrow(sa,x,"med");return {x,f1,u1,s1,t:f1+u1+s1}});
   $("bars").innerHTML=B.map(b=>`<div class="col"><i style="height:${(b.s1/max*88).toFixed(1)}%;background:var(--st)"></i><i style="height:${(b.u1/max*88).toFixed(1)}%;background:var(--ut)"></i><i style="height:${(b.f1/max*88).toFixed(1)}%;background:var(--fd)"></i></div>`).join("");
   $("bars").setAttribute("aria-label","Your mix after "+hl(m)+": "+short(mix));
   $("xl").innerHTML=B.map(b=>`<div><b>${short(b.t)}</b>${b.x<12?b.x+" mo":"Y"+b.x/12}</div>`).join("");
@@ -343,7 +354,8 @@ function renderFd(){
   rows.sort((a,b)=>b.rate-a.rate);
   const top=rows.length?rows[0].rate:0;
   $("fdsub").textContent=`${D.fd.banks.length} banks · rates as of ${fd8(D.fd.asOf)} · earnings on ${fmt(amt)} for ${label}`;
-  $("fdrows").innerHTML=rows.map((r,i)=>`<tr class="${r.rate===top?"top":""}"><td style="color:var(--muted);font-family:var(--mono)">${i+1}</td><th scope="row"><div class="bk"><i>${esc(r.short)}</i><span>${esc(r.name)}${r.sub?`<small>${esc(r.sub)}</small>`:""}</span>${r.rate===top?'<span class="best">Best rate</span>':""}</div></th><td class="rate">${r.rate.toFixed(2)}%</td><td class="num" style="font-weight:600">${fmt(r.earn)}</td><td class="num" style="color:var(--muted)">${esc(r.min||"Ask bank")}</td><td class="num"><a href="${esc(r.url)}" target="_blank" rel="noopener" data-fdlink="${esc(r.name)}">Bank site ↗</a></td></tr>`).join("");
+  $("fdtaxh").textContent="After "+S.tax+"% tax";
+  $("fdrows").innerHTML=rows.map((r,i)=>`<tr class="${r.rate===top?"top":""}"><td style="color:var(--muted);font-family:var(--mono)">${i+1}</td><th scope="row"><div class="bk"><i>${esc(r.short)}</i><span>${esc(r.name)}${r.sub?`<small>${esc(r.sub)}</small>`:""}</span>${r.rate===top?'<span class="best">Best rate</span>':""}</div></th><td class="rate">${r.rate.toFixed(2)}%</td><td class="num" style="font-weight:600">${fmt(r.earn)}</td><td class="num" style="font-weight:600;color:var(--brand)">${fmt(r.earn*(1-S.tax/100))}</td><td class="num" style="color:var(--muted)">${esc(r.min||"Ask bank")}</td><td class="num"><a href="${esc(r.url)}" target="_blank" rel="noopener" data-fdlink="${esc(r.name)}">Bank site ↗</a></td></tr>`).join("");
 }
 function renderUt(){
   document.querySelectorAll("#uttypes .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.utt===S.utType));
@@ -359,6 +371,7 @@ function bind(){
     if(d.h!=null){S.h=+d.h;render();track()}
     else if(d.fd!=null){S.fd=+d.fd;S.ut=+d.ut;render();track()}
     else if(d.inf){S.inf=d.inf;render()}
+    else if(d.tax!=null){S.tax=+d.tax;render();send("tax_rate",{rate:S.tax})}
     else if(d.term){S.term=d.term;renderFd();send("fd_term",{term:d.term})}
     else if(d.utt){S.utType=d.utt;renderUt()}
     else if(b.id==="fdm"){S.fd=Math.max(0,S.fd-10);render();track()}
