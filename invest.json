@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "fd": {
-  "asOf": "2026-12-13",
-  "note": "3 and 5 year rates are from bank rate sheets dated October to December 2026 where available.",
+  "asOf": "2026-12-19",
+  "note": "3 and 5 year rates are from bank rate sheets and comparison sites dated October to December 2026 where available.",
   "terms": [
    3,
    6,
@@ -96,9 +96,12 @@
      "3": 9.5,
      "6": 9.75,
      "12": 10.0,
-     "24": 11.0
+     "24": 11.0,
+     "36": 11.25,
+     "60": 12.5
     },
-    "url": "https://www.dfcc.lk/interest-rates/fd-rates/"
+    "url": "https://www.dfcc.lk/interest-rates/fd-rates/",
+    "asOf": "2026-12-01"
    },
    {
     "name": "NDB Bank",
@@ -125,6 +128,7 @@
      "6": 9.5,
      "12": 11.0,
      "24": 11.0,
+     "36": 11.25,
      "60": 13.75
     },
     "url": "https://sdb.lk/rates",
@@ -136,10 +140,10 @@
     "type": "Private",
     "min": "Rs 10,000",
     "rates": {
-     "3": 7.75,
-     "6": 8.0,
-     "12": 8.5,
-     "24": 9.25
+     "3": 9.0,
+     "6": 9.5,
+     "12": 9.0,
+     "24": 11.0
     },
     "url": "https://www.pabcbank.com/"
    },
@@ -149,9 +153,9 @@
     "type": "State",
     "min": null,
     "rates": {
-     "3": 9.0,
-     "6": 9.5,
-     "12": 10.0,
+     "3": 10.0,
+     "6": 10.0,
+     "12": 10.5,
      "24": 10.75
     },
     "url": "https://www.rdb.lk/"
@@ -165,9 +169,12 @@
      "3": 7.5,
      "6": 7.75,
      "12": 8.75,
-     "24": 9.5
+     "24": 9.5,
+     "36": 10.0,
+     "60": 11.0
     },
-    "url": "https://www.peoplesbank.lk/interest-rates/"
+    "url": "https://www.peoplesbank.lk/interest-rates/",
+    "asOf": "2026-11-27"
    },
    {
     "name": "Bank of Ceylon",
@@ -234,6 +241,16 @@
    {
     "bank": "Bank of Ceylon",
     "short": "BOC",
+    "days": 150,
+    "rate": 9.0,
+    "min": "Rs 500,000",
+    "name": "150 Days Investment",
+    "url": "https://www.boc.lk/personal-banking/term-deposits/fixed-deposits/100-150-200-300-400-600-days-investments",
+    "asOf": "2026-12-20"
+   },
+   {
+    "bank": "Bank of Ceylon",
+    "short": "BOC",
     "days": 200,
     "rate": 9.25,
     "min": "Rs 500,000",
@@ -262,10 +279,30 @@
     "asOf": "2026-12-20"
    },
    {
+    "bank": "Bank of Ceylon",
+    "short": "BOC",
+    "days": 600,
+    "rate": 11.25,
+    "min": "Rs 500,000",
+    "name": "600 Days Investment",
+    "url": "https://www.boc.lk/personal-banking/term-deposits/fixed-deposits/100-150-200-300-400-600-days-investments",
+    "asOf": "2026-12-20"
+   },
+   {
     "bank": "SDB Bank",
     "short": "SDB",
     "days": 120,
     "rate": 11.0,
+    "min": "Rs 500,000",
+    "name": "Power FD",
+    "url": "https://sdb.lk/rates",
+    "asOf": "2026-10-28"
+   },
+   {
+    "bank": "SDB Bank",
+    "short": "SDB",
+    "days": 210,
+    "rate": 11.5,
     "min": "Rs 500,000",
     "name": "Power FD",
     "url": "https://sdb.lk/rates",

@@ -28,7 +28,11 @@ const LISTING = {
   seylan: "https://www.seylan.lk/promotions",
 };
 const OVERSEAS = /\b(singapore|thailand|bangkok|malaysia|kuala lumpur|maldives|dubai|abu dhabi|uae|qatar|india|chennai|mumbai|delhi|japan|tokyo|korea|seoul|taiwan|china|hong kong|vietnam|indonesia|bali|australia|london|uk|europe|usa|overseas|abroad)\b/i;
-const DAYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+// Overseas merchants whose names don't mention a country (mostly Visa Thailand / Asia campaigns).
+const OVERSEAS_MERCHANT = /sukhumvit|siam paragon|siam center|siam discovery|chidlom|emquartier|king power|everrich|\bbo\.?lan\b|apsara cruise|okura cruise|health land|airportels|primex fast track|pullman hotel g|lanserhof|lotte world|centara|^(grab|central|central department stores|paragon department store|(the )?oasis spa)$/i;
+const FOREIGN_MONEY = /\b(thb|twd|sgd|myr|aed|hkd|jpy|krw|baht)\b/i;
+const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+const DAYS = ["sunday","monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const decode = s => String(s || "")
@@ -70,9 +74,13 @@ function eligibility(bank, cards, eligText) {
   const t = (eligText || "").toLowerCase();
   const premium = /premium/i.test(cards);
   const visa = /visa/i.test(cards), mc = /mastercard/i.test(cards), amex = /\bamex\b|american express/i.test(cards);
-  if (/private banking|privilege banking/.test(t)) return "pb";
-  const onlyInfinite = /infinite/.test(t) && !/(signature|platinum|world|gold|classic|titanium|all )/.test(t);
+  if (/private banking|privilege banking|\bprvs?\b/.test(t)) return "pb";
+  // "20% on Infinite cards and 15% on other credit cards" is open to everyone (the detail says more)
+  const tiered = /(infinite|signature)[^.]*\band\s+\d+(\.\d+)?%?\s*(off|savings?|discount)?\s*(on\s+)?(other\s+|all\s+)?(credit|debit)/.test(t);
+  const onlyInfinite = !tiered && /infinite/.test(t) && !/(signature|platinum|world|gold|classic|titanium|all |jcb)/.test(t);
   if (onlyInfinite) return "inf";
+  if (tiered) return "all";
+  if (/visa infinite/.test(t) && /visa signature/.test(t) && !/(world|mastercard|platinum|ultramiles)/.test(t)) return "siginf";
   if (bank === "sampath") {
     if (/ultramiles/.test(t)) return /(signature|infinite|world)/.test(t) && !/(mastercard, visa credit|visa credit card|all sampath)/.test(t) ? "sigamex" : "ultra";
     if (premium) return "sigworld";
@@ -94,9 +102,64 @@ function discount(bigDeal, name) {
   if (m && !/^0%/.test(m[0].replace(/up to\s*/i, ""))) return (m[1] ? "Up to " : "") + m[0].replace(/up to\s*/i, "");
   m = n.match(/(up to\s*)?(\d+)\s*months?\s*0%|0%[^.]{0,40}?(\d+)\s*months?/i);
   if (m) return `0% up to ${m[2] || m[3]} months`;
+  m = n.match(/\brs\.?\s*([\d,]{3,})\s*(\/-)?\s*off\b/i);
+  if (m) return `Rs ${Number(m[1].replace(/,/g, "")).toLocaleString("en-US")} off`;
   if (/buy\s*1\s*get\s*1|buy one get one|bogo/i.test(n)) return "Buy 1 get 1";
+  if (/chance to win|\band win\b/i.test(n)) return "Spend & win";
   if (/cashback/i.test(n)) return "Cashback";
   return "Special offer";
+}
+
+// Last date written in the text ("31st December 2026", "31.12.2026", "31/12/2026"), for pages with no validThrough.
+function endDateFromText(s) {
+  const found = [];
+  const re1 = new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+(?:of\\s+)?(${MONTHS.join("|")}|${MONTHS.map(x => x.slice(0, 3)).join("|")})\\.?,?\\s+(20\\d\\d)\\b`, "gi");
+  for (const m of s.matchAll(re1)) found.push([+m[3], MONTHS.findIndex(x => x.startsWith(m[2].toLowerCase().slice(0, 3))) + 1, +m[1]]);
+  for (const m of s.matchAll(/\b(\d{1,2})[./-](\d{1,2})[./-](20\d\d)\b/g)) found.push([+m[3], +m[2], +m[1]]);
+  const ok = found.filter(([y, mo, d]) => mo >= 1 && mo <= 12 && d >= 1 && d <= 31)
+    .map(([y, mo, d]) => `${y}-${String(mo).padStart(2, "0")}-${String(d).padStart(2, "0")}`).sort();
+  return ok.length ? ok[ok.length - 1] : null;
+}
+
+// Clean-ups applied to every offer, including ones already in the cache (pages are read only once).
+// Returns null for things that are not local credit-card offers.
+function tidy(o, key) {
+  if (!o || !o.bank) return o;
+  const slug = String(key || "").split("/offers/").pop();
+  if (/general-terms-and-condition/.test(slug) || /^t\s*&\s*c$/i.test(o.merchant)) return null;
+  if (OVERSEAS.test(o.merchant) || OVERSEAS_MERCHANT.test(o.merchant.trim()) || FOREIGN_MONEY.test(slug.replace(/-/g, " "))) return null;
+  o = { ...o };
+  let m = o.merchant.replace(/Ã‚Â|Â|Ã‚/g, "").replace(/\s+/g, " ").replace(/\s+\(/g, " (").trim();
+  let x;
+  if ((x = m.match(/\bwith (.+?) using ComBank\b/i))) m = x[1];
+  else if ((x = m.match(/\bpay using the (.+?)(?: app)?$/i))) m = x[1];
+  if (/ and win$/i.test(m)) { m = m.replace(/ and win$/i, ""); if (o.disc === "Special offer") o.disc = "Spend & win"; }
+  if ((x = m.match(/^(?:exclusive offers|enjoy exclusive savings) in (.+)$/i))) m = `Selected merchants in ${x[1]}`;
+  m = m.replace(/^Exlusice\b/, "Exclusive").replace(/\s+Promo$/i, "");
+  if (/^HNB, VISA$/i.test(m)) m = "Visa cardholder offers";
+  if (/^visa$/i.test(m) && /agoda/.test(slug)) m = "Agoda";
+  o.merchant = /^(your|selected)\b/.test(m) ? m.charAt(0).toUpperCase() + m.slice(1) : m;
+  // discounts
+  if (o.disc === "Special offer") {
+    if ((x = slug.match(/(?:^|-)rs-(\d[\d-]*?)-off\b/))) o.disc = `Rs ${Number(x[1].replace(/-/g, "")).toLocaleString("en-US")} off`;
+    else if (/chance-to-win/.test(slug)) o.disc = "Spend & win";
+  }
+  if (/fuel-surcharge/.test(slug) && /^0% instal/i.test(o.disc)) { o.disc = "Fuel surcharge rebate"; o.cat = "auto"; }
+  // categories
+  if (/^0%/.test(o.disc) && !/surcharge/i.test(o.disc)) o.cat = "plans";
+  else if (/salon|estheti|clinic|hospital/i.test(o.merchant) && o.cat === "hotels") o.cat = "wellness";
+  else if (/jets|travel|tours|airline|fare\b/i.test(o.merchant) && o.cat === "fashion") o.cat = "hotels";
+  else if (/homemart|hardware|\btiles\b/i.test(o.merchant) && o.cat === "fashion") o.cat = "home";
+  else if (/lounge ?key|dragonpass/i.test(o.merchant)) o.cat = "hotels";
+  else if (/online payments|mytickets/i.test(o.merchant)) o.cat = "online";
+  else if (o.disc === "Spend & win" && o.cat === "jewellery") o.cat = "fashion";
+  // eligibility
+  if (/(^|-)prvs?(-|$)/.test(slug)) o.elig = "pb";
+  if (/jcb/.test(slug) && o.elig === "inf") o.elig = "all";
+  if (/(infinite|signature)-[a-z-]*cards?-and-\d+-savings/.test(slug)) o.elig = "all";
+  if ((o.bank === "hnb" || o.bank === "peoples") && o.elig === "sigworld" && /signature(-lk|-h-sports)?\/?$/.test(slug)) o.elig = "all";
+  if (/visa infinite and visa signature/i.test(o.merchant) && o.elig === "sigworld") o.elig = "siginf";
+  return o;
 }
 
 function parse(html, bank) {
@@ -112,7 +175,6 @@ function parse(html, bank) {
   if (cards && !/credit/i.test(cards)) return { skip: "debit-only" };
   const merchant = decode((ld.seller && ld.seller.name) || (name.split(/ at /i).pop()) || name).trim();
   if (OVERSEAS.test(merchant) || OVERSEAS.test(name)) return { skip: "overseas" };
-  const ends = (ld.validThrough || "").slice(0, 10) || null;
   const big = (html.match(/class="big-deal">([^<]*)</) || [])[1];
   const src = (html.match(/href="(https?:\/\/(?!card-offers\.lk)[^"]+)"[^>]*>\s*View on/) || [])[1];
   const summary = text((html.match(/<p class="summary">([\s\S]*?)<\/p>/) || [])[1]);
@@ -120,6 +182,8 @@ function parse(html, bank) {
   const terms = termsStart > 0 ? text(html.slice(termsStart, termsStart + 12000)).slice(0, 3000) : "";
   const elig = (terms.match(/Eligible Card[^:]*:\s*([^.]{0,250})/i) || [])[1] || terms.match(/valid (?:only )?for ([^.]{0,200}card[^.]{0,80})/i)?.[1] || "";
   const scan = (summary + " " + terms).toLowerCase();
+  if (FOREIGN_MONEY.test(name + " " + summary)) return { skip: "overseas" };
+  const ends = (ld.validThrough || "").slice(0, 10) || endDateFromText(summary + " " + terms);
   const days = DAYS.map((d, i) => new RegExp(`(every|on|all)\\s+${d}s?\\b|\\b${d}s\\b`).test(scan) ? i : -1).filter(i => i >= 0);
   const bits = [];
   if (facts["Valid on"]) bits.push("On " + facts["Valid on"]);
@@ -137,6 +201,21 @@ function parse(html, bank) {
 }
 
 async function main() {
+  if (process.argv[2] === "--tidy-only") { // re-apply tidy() to the cache and offers.json without fetching anything
+    const cache = JSON.parse(fs.readFileSync(CACHE, "utf8"));
+    for (const u of Object.keys(cache)) if (cache[u] && cache[u].bank) cache[u] = tidy(cache[u], u) || { skip: "not-local-offer" };
+    fs.writeFileSync(CACHE, JSON.stringify(cache).replace(/\},"/g, '},\n"'));
+    const cur = JSON.parse(fs.readFileSync(OFFERS, "utf8"));
+    const manual = cur.offers.filter(o => o.elig === "sla" || /^All .+ offers$/.test(o.merchant));
+    const seen = new Set(), out = [];
+    for (const o of [...Object.values(cache).filter(o => o && o.bank && (!o.ends || o.ends >= cur.updated)), ...manual]) {
+      const k = [o.bank, o.merchant, o.disc, o.ends].join("|").toLowerCase();
+      if (!seen.has(k)) { seen.add(k); out.push(o); }
+    }
+    fs.writeFileSync(OFFERS, JSON.stringify({ updated: cur.updated, offers: out }).replace(/\},\{/g, "},\n{"));
+    console.log(`offers.json: ${cur.offers.length} -> ${out.length}`);
+    return;
+  }
   if (process.argv[2] === "--parse-file") {
     console.log(JSON.stringify(parse(fs.readFileSync(process.argv[3], "utf8"), process.argv[4] || "sampath"), null, 1));
     return;
@@ -158,10 +237,11 @@ async function main() {
   for (const u of todo) {
     const bank = u.split("/offers/")[1].split("-")[0];
     const r = await get(u);
-    if (r.status === 200 && r.body) { const p = parse(r.body, bank); cache[u] = p.offer ? p.offer : { skip: p.skip }; fetched++; }
+    if (r.status === 200 && r.body) { const p = parse(r.body, bank); cache[u] = p.offer ? (tidy(p.offer, u) || { skip: "not-local-offer" }) : { skip: p.skip }; fetched++; }
     else failed++;
     await sleep(DELAY_MS);
   }
+  for (const u of Object.keys(cache)) if (cache[u] && cache[u].bank) cache[u] = tidy(cache[u], u) || { skip: "not-local-offer" };
   fs.mkdirSync(path.dirname(CACHE), { recursive: true });
   fs.writeFileSync(CACHE, JSON.stringify(cache).replace(/\},"/g, '},\n"'));
 
