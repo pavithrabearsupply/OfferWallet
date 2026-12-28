@@ -137,6 +137,20 @@ function tidy(o, key) {
   if ((x = m.match(/^(?:exclusive offers|enjoy exclusive savings) in (.+)$/i))) m = `Selected merchants in ${x[1]}`;
   m = m.replace(/^Exlusice\b/, "Exclusive").replace(/\s+Promo$/i, "");
   if (/^HNB, VISA$/i.test(m)) m = "Visa cardholder offers";
+  if (o.bank === "hnb") m = m.replace(/\s+new$/i, ""); // HNB's "New" badge glued to the name
+  if (/^HNB Credit Cards$/i.test(m)) {
+    const at = [[/any-solar-merchant/, "Solar merchants"], [/at-bansons/, "Bansons"], [/wanigarathna-trade/, "Wanigarathna Trade Centre"], [/for-any-hnb-credit-card/, "Any merchant"]].find(([r]) => r.test(slug));
+    if (at) m = at[1];
+  }
+  if ((x = m.match(/0% (?:interest )?(?:Easy Payment|Extended Settlement) Plans? (?:plan )?(?:on|at|for) (.+?)(?: over Rs\.?[\d,\/-]*)?(?: with (?:DFCC|Sampath).*)?\.?$/i))) m = x[1].charAt(0).toUpperCase() + x[1].slice(1);
+  const TITLES = [[/^Make your Online Payments with ComBank/i, "Online payments"], [/^Elegance made easy with ComBank/i, "Selected jewellers"],
+    [/^Settle your hospital bills with ComBank/i, "Hospital bills"], [/^Pay for your Education with ComBank/i, "Education payments"],
+    [/^Explore your dream holiday destination/i, "Holiday bookings"], [/^Pay your Insurance Premiums/i, "Insurance premiums"],
+    [/^Go solar and go green/i, "Solar payments"], [/^Buy now and pay later with ComBank/i, "Selected merchants"],
+    [/AICPA and CIMA/i, "AICPA & CIMA fees"], [/Student of ACCA/i, "ACCA fees"], [/Expressway Toll Payments with Q\+/i, "Expressway tolls (Q+ app)"],
+    [/^Enjoy Up to 50% off Exclusive for Anagi/i, "Anagi card offers"], [/Pay Later with the new Anagi/i, "Anagi card instalments"],
+    [/^Powering Sri Lanka with Smarter Technology eWis/i, "eWis"], [/^KCC - You Might Just Buy It All$/i, "Kandy City Centre (KCC)"]];
+  for (const [r, v] of TITLES) if (r.test(m)) { m = v; break; }
   if (/^visa$/i.test(m) && /agoda/.test(slug)) m = "Agoda";
   o.merchant = /^(your|selected)\b/.test(m) ? m.charAt(0).toUpperCase() + m.slice(1) : m;
   // discounts
@@ -153,8 +167,16 @@ function tidy(o, key) {
   else if (/lounge ?key|dragonpass/i.test(o.merchant)) o.cat = "hotels";
   else if (/online payments|mytickets/i.test(o.merchant)) o.cat = "online";
   else if (o.disc === "Spend & win" && o.cat === "jewellery") o.cat = "fashion";
+  else if (o.cat === "other" && /dine-in only/i.test(o.detail || "")) o.cat = "dining";
+  else if (/^(www\.)?(daraz|takas|wasi|kapruka)\.(lk|com)$|^daraz$/i.test(o.merchant)) o.cat = "online";
+  else if (/beach|resort|hotel|villa\b|glamping|bungalow|cabana/i.test(o.merchant) && o.cat === "fashion") o.cat = "hotels";
+  // "On 30 Jun" that is just the end date of a long-running offer, not a single valid day
+  if (o.ends && (x = (o.detail || "").match(/^On (\d{1,2}) ([A-Z][a-z]{2})(?: · |$)/))) {
+    const [y, mo, d] = o.ends.split("-").map(Number);
+    if (+x[1] === d && MONTHS[mo - 1].startsWith(x[2].toLowerCase()) && new Date(o.ends) - Date.now() > 31 * 864e5) o.detail = o.detail.replace(/^On [^·]+(· )?/, "").trim();
+  }
   // eligibility
-  if (/(^|-)prvs?(-|$)/.test(slug)) o.elig = "pb";
+  if (/(^|-)prvs?(-|$)|(^|-)priority-circle(-|$)/.test(slug)) o.elig = "pb";
   if (/jcb/.test(slug) && o.elig === "inf") o.elig = "all";
   if (/(infinite|signature)-[a-z-]*cards?-and-\d+-savings/.test(slug)) o.elig = "all";
   if ((o.bank === "hnb" || o.bank === "peoples") && o.elig === "sigworld" && /signature(-lk|-h-sports)?\/?$/.test(slug)) o.elig = "all";
